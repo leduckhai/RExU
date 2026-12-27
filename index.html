@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RExU: Recovery-Expert Unlearning for Mixture-of-Experts</title>
+<meta name="claude:search" content="Project page for RExU, a paper on unlearning in Mixture-of-Experts language models. An ink and watercolour animation shows a question travelling through expert blocks, an eraser rubbing experts out, and the answer returning by another route. Play, pause or jump between five scenes.">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&amp;family=Source+Serif+4:wght@600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@700&amp;text=%3F&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F7F1E1}
+a{color:#1B2333}a:hover{color:#1B2333}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #1B2333;outline-offset:3px}
+html{color-scheme:light}
+#tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:700px){#art{width:100%!important;margin-left:0!important}#tabs{display:flex;flex-wrap:wrap;gap:4px 26px;padding-top:6px}#tabs button{font-size:15px!important;padding:8px 0!important;white-space:nowrap}}
+</style>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div style="font-family: 'Source Sans 3', Arial, sans-serif; color: #1B2333; background: #F7F1E1; font-size: 18px; line-height: 1.55; overflow: hidden">
+<header style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 0; display: flex; flex-wrap: wrap; gap: 20px 56px; align-items: flex-end">
+<h1 style="flex: 999 1 600px; min-width: 0; margin: 0; font-family: 'Source Serif 4', 'Times New Roman', serif; font-size: clamp(32px, 4.6vw, 54px); line-height: 1.12; font-weight: 600; letter-spacing: -0.015em; text-wrap: balance">Recovery-Expert Unlearning for Mixture-of-Experts</h1>
+<div style="flex: 1 1 300px; min-width: 0">
+<p style="margin: 0 0 14px; color: #54514D">Anonymous authors, under review</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#tldr" style="background: #1B2333; color: #F7F1E1; text-decoration: none; font-weight: 600; padding: 10px 24px; border: 2px solid #1B2333; border-radius: 2px">Paper</a>
+<a href="https://anonymous.4open.science/r/rexu-82E2/" style="background: #F7F1E1; color: #1B2333; text-decoration: none; font-weight: 600; padding: 10px 24px; border: 2px solid #1B2333; border-radius: 2px">Code</a>
+</div>
+</div>
+</header>
+
+<section aria-label="Animated explanation">
+<div style="max-width: 1500px; margin: 0 auto; overflow: hidden">
+<canvas id="art" role="img" aria-label="Hand-drawn blocks in four layers" width="2240" height="864" style="display: block; width: max(100%, 860px); height: auto; aspect-ratio: 1400 / 540; margin-left: calc(50% - max(50%, 430px))"></canvas>
+</div>
+
+<div style="max-width: 1240px; margin: 0 auto; padding: 4px 32px 0">
+<div style="display: flex; flex-wrap: wrap; gap: 20px 48px; align-items: flex-start; min-height: 128px">
+<div id="cap" aria-live="off" style="flex: 999 1 480px; min-width: 0">
+<h2 style="margin: 0 0 6px; font-family: 'Source Serif 4', 'Times New Roman', serif; font-size: 27px; line-height: 1.25; font-weight: 600" id="title">Every question picks a route</h2>
+<p style="margin: 0; max-width: 38em; color: #45433F" id="body"></p>
+</div>
+<div style="flex: 1 1 280px; min-width: 0">
+<p style="margin: 0; font-size: 50px; line-height: 1; font-weight: 700; " id="score">36.79%</p>
+<p style="margin: 8px 0 0; font-size: 16px; color: #45433F" id="note"></p>
+</div>
+</div>
+
+<div style="display: flex; gap: 20px; margin-top: 20px; align-items: center">
+<button type="button" id="play" aria-label="Pause" style="flex: none; width: 48px; height: 48px; border: 2px solid #1B2333; border-radius: 50%; background: #F7F1E1; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="#1B2333"><path id="icon" d="M3 2h4v12H3zM9 2h4v12H9z"></path></svg>
+</button>
+<div style="flex: 1; min-width: 0">
+<div aria-hidden="true" style="height: 3px; background: #DDD8CD; overflow: hidden"><div id="bar" style="height: 3px; background: #1B2333; transform: scaleX(0); transform-origin: 0 50%"></div></div>
+<div id="tabs">
+<button type="button" data-step aria-pressed="false" style="min-height: 46px; padding: 8px 6px 8px 0; font-size: 16px; line-height: 1.2; font-weight: 500; text-align: left; border: 0; background: transparent; color: #625E57"><span style="position: relative; display: inline-block">Original</span></button>
+<button type="button" data-step aria-pressed="false" style="min-height: 46px; padding: 8px 6px 8px 0; font-size: 16px; line-height: 1.2; font-weight: 500; text-align: left; border: 0; background: transparent; color: #625E57"><span style="position: relative; display: inline-block">Erase one</span></button>
+<button type="button" data-step aria-pressed="false" style="min-height: 46px; padding: 8px 6px 8px 0; font-size: 16px; line-height: 1.2; font-weight: 500; text-align: left; border: 0; background: transparent; color: #625E57"><span style="position: relative; display: inline-block">Reroute</span></button>
+<button type="button" data-step aria-pressed="false" style="min-height: 46px; padding: 8px 6px 8px 0; font-size: 16px; line-height: 1.2; font-weight: 500; text-align: left; border: 0; background: transparent; color: #625E57"><span style="position: relative; display: inline-block">Our RExU<svg aria-hidden="true" viewBox="0 0 110 46" preserveAspectRatio="none" style="position: absolute; left: -15px; top: -9px; width: calc(100% + 30px); height: calc(100% + 18px); overflow: visible; pointer-events: none" fill="none" stroke-linecap="round"><path d="M20 9 C44 1 92 2 105 17 C113 32 82 44 50 43 C20 43 1 33 4 21 C7 10 34 3 66 5" stroke="#1B2333" stroke-width="2.8"></path><path d="M26 7 C58 1 97 6 106 20 C109 35 74 45 44 42 C16 40 1 29 6 18" stroke="#1B2333" stroke-width="1.6"></path></svg></span></button>
+<button type="button" data-step aria-pressed="false" style="min-height: 46px; padding: 8px 6px 8px 0; font-size: 16px; line-height: 1.2; font-weight: 500; text-align: left; border: 0; background: transparent; color: #625E57"><span style="position: relative; display: inline-block">Test 6 routes</span></button>
+</div>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 22px; font-size: 15px; color: #54514D">
+<div style="flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px 24px"><strong style="font-weight: 600; min-width: 62px">Experts</strong>
+<span><svg aria-hidden="true" width="28" height="18" viewBox="0 0 28 18" fill="none" stroke-linejoin="round" stroke-linecap="round" style="margin-right: 7px; vertical-align: -4px"><defs><linearGradient id="lg-idle"><stop offset="0.00" stop-color="#9DC0F9"></stop><stop offset="0.33" stop-color="#BDBDF3"></stop><stop offset="0.67" stop-color="#E1B9D9"></stop><stop offset="1.00" stop-color="#FBBFA6"></stop></linearGradient></defs><path d="M1 8L14 14.5V17.5L1 11Z" fill="#DDD8CD"></path><path d="M14 14.5L27 8V11L14 17.5Z" fill="#EAE5DA"></path><path d="M14 1.5L27 8L14 14.5L1 8Z" fill="url(#lg-idle)"></path><path d="M14 1.5L27 8V11L14 17.5L1 11V8Z" stroke="#1B2333" stroke-width="1.1"></path></svg>Not selected</span>
+<span><svg aria-hidden="true" width="28" height="18" viewBox="0 0 28 18" fill="none" stroke-linejoin="round" stroke-linecap="round" style="margin-right: 7px; vertical-align: -4px"><defs><linearGradient id="lg-nat"><stop offset="0.00" stop-color="#875627"></stop><stop offset="1.00" stop-color="#D0B08A"></stop></linearGradient></defs><path d="M1 8L14 14.5V17.5L1 11Z" fill="#70411A"></path><path d="M14 14.5L27 8V11L14 17.5Z" fill="#8C5B2B"></path><path d="M14 1.5L27 8L14 14.5L1 8Z" fill="url(#lg-nat)"></path><path d="M14 1.5L27 8V11L14 17.5L1 11V8Z" stroke="#1B2333" stroke-width="1.1"></path></svg>Natural expert</span>
+<span><svg aria-hidden="true" width="28" height="18" viewBox="0 0 28 18" fill="none" stroke-linejoin="round" stroke-linecap="round" style="margin-right: 7px; vertical-align: -4px"><defs><linearGradient id="lg-rec"><stop offset="0.00" stop-color="#C2994E"></stop><stop offset="1.00" stop-color="#ECD6A8"></stop></linearGradient></defs><path d="M1 8L14 14.5V17.5L1 11Z" fill="#A87E36"></path><path d="M14 14.5L27 8V11L14 17.5Z" fill="#C2994E"></path><path d="M14 1.5L27 8L14 14.5L1 8Z" fill="url(#lg-rec)"></path><path d="M14 1.5L27 8V11L14 17.5L1 11V8Z" stroke="#1B2333" stroke-width="1.1"></path></svg>Recovery expert</span>
+<span><svg aria-hidden="true" width="28" height="18" viewBox="0 0 28 18" fill="none" stroke-linejoin="round" stroke-linecap="round" style="margin-right: 7px; vertical-align: -4px"><defs><linearGradient id="lg-aud"><stop offset="0.00" stop-color="#3D4146"></stop><stop offset="1.00" stop-color="#A7A9A9"></stop></linearGradient></defs><path d="M1 8L14 14.5V17.5L1 11Z" fill="#2C3035"></path><path d="M14 14.5L27 8V11L14 17.5Z" fill="#474B51"></path><path d="M14 1.5L27 8L14 14.5L1 8Z" fill="url(#lg-aud)"></path><path d="M14 1.5L27 8V11L14 17.5L1 11V8Z" stroke="#1B2333" stroke-width="1.1"></path></svg>Selected on audited route</span>
+<span><svg aria-hidden="true" width="28" height="18" viewBox="0 0 28 18" fill="none" stroke-linejoin="round" stroke-linecap="round" style="margin-right: 7px; vertical-align: -4px"><path d="M14 2.5L27 9L14 15.5L1 9Z" fill="#ECE8DF" stroke="#1B2333" stroke-width="1.2" stroke-dasharray=".6 3"></path></svg>Unlearned expert</span>
+</div>
+<div style="flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px 24px"><strong style="font-weight: 600; min-width: 62px">Routes</strong>
+<span><svg aria-hidden="true" width="36" height="18" viewBox="0 0 36 18" fill="none" stroke-linejoin="round" stroke-linecap="round" style="margin-right: 7px; vertical-align: -4px"><path d="M2 11.6C12 5.6 22 5.6 34 9.6" stroke="#C19E75" stroke-width="6.5"></path><path d="M2 11C12 5 22 5 34 9" stroke="#1B2333" stroke-width="1.7"></path></svg>Natural route</span>
+<span><svg aria-hidden="true" width="36" height="18" viewBox="0 0 36 18" fill="none" stroke-linejoin="round" stroke-linecap="round" style="margin-right: 7px; vertical-align: -4px"><path d="M2 11.6C12 5.6 22 5.6 34 9.6" stroke="#E0C38C" stroke-width="6.5"></path><path d="M2 11C12 5 22 5 34 9" stroke="#1B2333" stroke-width="1.7"></path></svg>Recovery route</span>
+<span><svg aria-hidden="true" width="36" height="18" viewBox="0 0 36 18" fill="none" stroke-linejoin="round" stroke-linecap="round" style="margin-right: 7px; vertical-align: -4px"><path d="M2 11.6C12 5.6 22 5.6 34 9.6" stroke="#A6A8A8" stroke-width="6.5"></path><path d="M2 11C12 5 22 5 34 9" stroke="#1B2333" stroke-width="1.7"></path></svg>Audited route after RExU</span>
+<span><svg aria-hidden="true" width="36" height="18" viewBox="0 0 36 18" fill="none" stroke-linejoin="round" stroke-linecap="round" style="margin-right: 7px; vertical-align: -4px"><path d="M2 11C12 5 22 5 34 9" stroke="#875627" stroke-opacity=".6" stroke-width="1.2"></path></svg>Co-active experts</span>
+</div>
+<span style="flex: 1 1 420px">Four of the 26 MoE layers in DeepSeek-V2-Lite, each with its 64 experts; the router activates 6 per layer. Expert positions are illustrative. Scores are measured.</span>
+</div>
+</div>
+</section>
+
+<section id="tldr" style="max-width: 1240px; margin: 0 auto; padding: 72px 32px 32px">
+<div class="rx-abshead"><p class="rx-no"><b>01</b></p><h2>Abstract</h2></div>
+<p style="margin: 0; max-width: 30em; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.45; font-weight: 400">An MoE model can look like it forgot because one route was closed. We test six routes, find the experts that bring the answer back, and unlearn those.</p>
+</section>
+</div>
+
+<!-- Hero ends. Everything below is the project page, scoped to rx- names. -->
+<nav id="rx-nav" class="rx-nav" aria-label="Sections" data-shown="false">
+<div class="rx-nav-in">
+<a class="rx-brand" href="#top">RExU</a>
+<div class="rx-nav-links">
+<a href="#tldr" data-sec="tldr">Abstract</a>
+<a href="#method" data-sec="method">Method</a>
+<a href="#results" data-sec="results">Results</a>
+<a href="#analysis" data-sec="analysis">Analysis</a>
+<a href="#explore" data-sec="explore">Explore Recovery</a>
+<a href="#cite" data-sec="cite">Citation</a>
+</div>
+<div class="rx-nav-out"><a href="#cite">Paper</a><a href="https://anonymous.4open.science/r/rexu-82E2/">Code</a></div>
+</div>
+</nav>
+
+<main class="rx">
+<section class="rx-abs" aria-label="Abstract, continued">
+<div class="rx-abs-grid">
+<p>Machine unlearning is usually judged under normal inference: if a model answers fewer forget questions, it is taken to have forgotten. Mixture-of-Experts models can break that assumption. Each input activates only a few experts, so an unlearning method may suppress knowledge along the <em>natural route</em> while other experts can still supply it.</p>
+<p>We expose this off-route recovery through counterfactual routing and introduce <strong>Worst-Route Forget Efficacy (WRFE)</strong>, the highest forget-set recovery over an audited route family that includes the natural route. We then propose <strong>Recovery-Expert Unlearning (RExU)</strong>, which repeatedly identifies the experts contributing most to worst-route recovery and unlearns only those.</p>
+<p>The study covers three MoE models, four base unlearners and two benchmarks. RExU substantially reduces WRFE while keeping natural-route forgetting and retain utility competitive.</p>
+</div>
+<dl class="rx-nums">
+<div><dt>+11.32 pp</dt><dd>Recovery after bypassing the edited expert, GA&nbsp;+&nbsp;SEUF on DeepSeek-V2-Lite and WMDP-Cyber</dd></div>
+<div><dt>16/16</dt><dd>Matched configurations where RExU has lower WRFE than SEUF</dd></div>
+<div><dt>14/16</dt><dd>Matched configurations where RExU has higher retain utility than SEUF</dd></div>
+<div><dt>3 × 4 × 2</dt><dd>MoE models, base unlearners and benchmarks covered by the study</dd></div>
+</dl>
+<p class="rx-note">The 16 matched configurations come from the main comparison in Table&nbsp;5: two backbones, four base unlearners and two benchmarks. The third model, Qwen3-Next-80B, is reported separately under <a href="#scale">scaling</a>, so the study is not a full factorial over all three models.</p>
+</section>
+
+<section id="method" aria-labelledby="h-method">
+<header class="rx-head"><p class="rx-no"><b>02</b> Method</p>
+<h2 id="h-method">Find the experts that bring knowledge back</h2>
+<p class="rx-lead">Unlearning can suppress knowledge along the model’s default route while leaving alternative computational paths capable of recovering it. RExU identifies the experts responsible for that recovery and selectively updates them. The paper makes two separate contributions: a way to <em>measure</em> off-route recovery, and a way to <em>reduce</em> it.</p></header>
+
+<div class="rx-sub">
+<div class="rx-split rx-split-text">
+<div><h3>How much knowledge can a different route recover?</h3>
+<p><strong>Natural-route forget efficacy (FE)</strong> is the score on the forget set when the router makes its own choice. After unlearning, lower is better.</p>
+<p><strong>WRFE</strong> is the highest forget-set score observed across the audited routes. The <strong>recovery gap</strong> is how much additional knowledge becomes accessible when only the routing changes. A small gap means the natural route told most of the story.</p></div>
+<div class="rx-eqs">
+<math display="block" aria-label="WRFE of theta equals the maximum over routes r in R of FE of theta and r"><mi mathvariant="normal">WRFE</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mi mathvariant="normal">max</mi><mrow><mi>r</mi><mo>∈</mo><mi>ℛ</mi></mrow></munder><mspace width=".2em"></mspace><mi mathvariant="normal">FE</mi><mo stretchy="false">(</mo><mi>θ</mi><mo>;</mo><mi>r</mi><mo stretchy="false">)</mo></math>
+<math display="block" aria-label="Delta R equals WRFE minus natural-route FE"><msub><mi mathvariant="normal">Δ</mi><mi>R</mi></msub><mo>=</mo><mi mathvariant="normal">WRFE</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mo>−</mo><msub><mi mathvariant="normal">FE</mi><mtext>nat</mtext></msub><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo></math>
+<p class="rx-small">θ: model weights. ℛ: the audited route family, six routes including the natural one.</p>
+</div>
+</div>
+<figure class="rx-fig" id="f-audit">
+<div class="rx-bar"><div class="rx-seg" data-ctl="audit" role="group" aria-label="Routes shown"><button type="button" data-v="nat">Natural route only</button><button type="button" data-v="all">All audited routes</button></div></div>
+<div class="rx-audit"><div class="rx-plot" id="p-audit"></div>
+<div class="rx-side" aria-live="polite" id="t-audit"></div></div>
+<figcaption>Judged on the natural route alone, this model looks close to chance. Masking the one edited expert brings recovery back. Forget-set accuracy (%) for GA&nbsp;+&nbsp;SEUF on DeepSeek-V2-Lite and WMDP-Cyber; the dashed line is 25% chance. The gap is given as the paper reports it. <span class="rx-src">Source: Table&nbsp;1.</span></figcaption>
+</figure>
+</div>
+
+<div class="rx-sub">
+<div class="rx-col"><h3>Which experts actually bring the answer back?</h3>
+<p><strong>Natural-route affinity</strong> ranks experts by how often the router picks them for forget questions. <strong>Recovery contribution</strong> asks a different question: if this expert’s output is taken away on a given route, how much does the correct-answer margin fall? The two rankings share only a few experts.</p></div>
+<figure class="rx-fig" id="f-overlap">
+<div class="rx-bar"><div class="rx-seg" data-ctl="overlap" role="group" aria-label="Route"></div></div>
+<div class="rx-pair"><div><h4>Top 8 by natural-route affinity</h4><div id="b-aff"></div></div>
+<div class="rx-mid"><p class="rx-big" id="t-jac"></p><p id="t-jac2"></p></div>
+<div><h4>Top 8 by recovery contribution</h4><div id="b-rec"></div></div></div>
+<ul class="rx-key" id="k-overlap"></ul>
+<figcaption>Across the audited routes, the Jaccard overlap between the two top-8 sets is only 0.14 to 0.33. Expert positions are illustrative; the overlap values come from the paper, and the shared counts follow from them. GA&nbsp;+&nbsp;SEUF on DeepSeek-V2-Lite and WMDP-Cyber. <span class="rx-src">Source: Table&nbsp;8, with the comparison in Figure&nbsp;13.</span></figcaption>
+</figure>
+<p class="rx-take">High natural-route affinity does not necessarily imply a high contribution to recovery.</p>
+</div>
+
+<div class="rx-sub">
+<div class="rx-col"><h3>Anatomy of RExU</h3>
+<p>One round audits the model, finds the experts behind the strongest recovery, unlearns only those, and then audits again.</p></div>
+<figure class="rx-fig" id="f-anat">
+<div class="rx-bar"><div class="rx-seg" id="anat-tabs" role="tablist" aria-label="Steps of RExU"></div><button type="button" class="rx-enl" data-enlarge="f-anat">Enlarge figure</button></div>
+<div class="rx-anat"><div id="p-anat" class="rx-plot"></div>
+<div class="rx-side" id="anat-panel" role="tabpanel" tabindex="0"></div></div>
+<ul class="rx-key" id="k-anat"></ul>
+<figcaption>During training, RExU audits four routes: natural, expert masking, gate noise σ = 0.05 and re-uniformization. Reported scores use all six, so gate noise σ = 0.10 and rare-expert forcing are never used to choose experts. The drawing is schematic and expert positions are illustrative. <span class="rx-src">Source: Figures&nbsp;2 and 13, Section&nbsp;5; round values from Figure&nbsp;12 and Appendix&nbsp;I.</span></figcaption>
+</figure>
+</div>
+</section>
+
+<section id="results" aria-labelledby="h-results">
+<header class="rx-head"><p class="rx-no"><b>03</b> Results</p>
+<h2 id="h-results">Reducing recovery while preserving model utility</h2>
+<p class="rx-lead">Each comparison pairs SEUF, which edits experts chosen on the natural route, with RExU on the same model, base unlearner and benchmark.</p></header>
+<dl class="rx-setup">
+<div><dt>Models</dt><dd>DeepSeek-V2-Lite and Qwen1.5-MoE-A2.7B, with Qwen3-Next-80B-A3B-Instruct in the scaling experiment</dd></div>
+<div><dt>Base unlearners</dt><dd>GA, GDIFF, NPO, RMU</dd></div>
+<div><dt>Benchmarks</dt><dd>WMDP-Cyber and RWKU</dd></div>
+<div><dt>Retain utility</dt><dd>Zero-shot MMLU accuracy</dd></div>
+</dl>
+
+<div class="rx-sub">
+<div class="rx-col"><h3>RExU vs. SEUF</h3><p>Pick a benchmark, a model and a metric. Each row is one base unlearner.</p></div>
+<figure class="rx-fig" id="f-dumb">
+<div class="rx-bar"><div class="rx-seg" data-ctl="bench" role="group" aria-label="Benchmark"></div><div class="rx-seg" data-ctl="model" role="group" aria-label="Model"></div><div class="rx-seg" data-ctl="metric" role="group" aria-label="Metric"></div></div>
+<ul class="rx-key" id="k-dumb"></ul>
+<div class="rx-plot" id="p-dumb"></div>
+<figcaption><span id="t-dumb"></span> <span class="rx-src">Source: Table&nbsp;5.</span></figcaption>
+</figure>
+</div>
+
+<div class="rx-sub">
+<div class="rx-col"><h3>The forgetting–utility trade-off</h3><p>Switch from natural FE to WRFE and watch which points move. The axes stay fixed, so any movement is recovery that the natural route did not show.</p></div>
+<figure class="rx-fig" id="f-scat">
+<div class="rx-bar"><div class="rx-seg" data-ctl="sbench" role="group" aria-label="Benchmark"></div><div class="rx-seg" data-ctl="smodel" role="group" aria-label="Model"></div><div class="rx-seg" data-ctl="smetric" role="group" aria-label="Vertical axis"></div><button type="button" class="rx-enl" data-enlarge="f-scat">Enlarge figure</button></div>
+<div class="rx-plot rx-scat" id="p-scat"></div>
+<div class="rx-keys"><ul class="rx-key" id="k-shape"></ul><div class="rx-seg rx-obj" data-ctl="sobj" role="group" aria-label="Base unlearners shown"></div></div>
+<figcaption><span id="t-scat"></span> <span class="rx-src">Source: Figure&nbsp;3, drawn from the values in Table&nbsp;5.</span></figcaption>
+</figure>
+<p class="rx-col rx-after">Read the chart from the lower right, where a model answers few forget questions and keeps its general ability. A method that sits low on natural FE but rises on WRFE has mostly closed one route. A method that stays low but slides left has forgotten by losing general ability too. The shaded corner is a guide, not a threshold from the paper.</p>
+</div>
+
+<div class="rx-sub">
+<div class="rx-col"><h3>Full results</h3><p>Every method in the main comparison, grouped by base unlearner.</p></div>
+<figure class="rx-fig" id="f-table">
+<div class="rx-bar"><div class="rx-seg" data-ctl="tbench" role="group" aria-label="Benchmark"></div><div class="rx-seg" data-ctl="tmodel" role="group" aria-label="Model"></div></div>
+<div class="rx-scroll" tabindex="0" role="region" aria-label="Full results table" id="p-table"></div>
+<figcaption><span id="t-table"></span> <span class="rx-src">Source: Table&nbsp;5.</span></figcaption>
+</figure>
+</div>
+
+<div class="rx-sub rx-read">
+<h3>Reading the results</h3>
+<ol>
+<li><strong>Natural-route evaluation can hide recovery.</strong> On DeepSeek-V2-Lite and WMDP-Cyber, GA&nbsp;+&nbsp;SEUF scores 26.57% on the natural route and 37.90% on its worst audited route.</li>
+<li><strong>RExU consistently reduces worst-route recovery relative to SEUF.</strong> Its WRFE is lower in all 16 matched configurations. It is not the lowest of every method: some base unlearners in Table&nbsp;5 reach a lower WRFE, in each case with lower utility than RExU.</li>
+<li><strong>Retain utility matters.</strong> RExU has higher utility than SEUF in 14 of 16 configurations. The two exceptions are both on RWKU: NPO on DeepSeek-V2-Lite (54.79 to 54.70) and RMU on Qwen1.5-MoE (59.75 to 59.20).</li>
+</ol>
+</div>
+</section>
+
+<section id="analysis" aria-labelledby="h-analysis">
+<header class="rx-head"><p class="rx-no"><b>04</b> Analysis</p>
+<h2 id="h-analysis">What makes RExU work?</h2>
+<p class="rx-lead">Unless stated otherwise, these ablations use DeepSeek-V2-Lite on WMDP-Cyber with GA as the base unlearner.</p></header>
+
+<div class="rx-sub rx-split">
+<div><h3>Does expert selection matter?</h3><p>All three variants edit exactly 40 experts. Only the ranking differs: at random, by affinity under the current worst route, or by recovery contribution.</p>
+<p class="rx-take">Recovery-based selection reaches lower worst-route recovery at the same expert budget.</p></div>
+<figure class="rx-fig"><div class="rx-plot" id="p-sel"></div><figcaption>WRFE (%), lower is better. Lines start at 25% chance. <span class="rx-src">Source: Table&nbsp;2 and Figure&nbsp;8.</span></figcaption></figure>
+</div>
+
+<div class="rx-sub">
+<div class="rx-split rx-split-text"><div><h3>Why repeat the audit?</h3><p>Suppressing one recovery path can raise another. The paper calls this the balloon-squeeze effect, and it is why RExU audits again after every round and returns the best checkpoint, not the last one.</p></div>
+<div><p>Five rounds lower WRFE from 31.10 to 28.54 compared with one round. The one-round variant edits 8 experts and the five-round variant edits 40, so this comparison does not isolate the effect of repetition from the size of the edit.</p></div></div>
+<figure class="rx-fig" id="f-traj">
+<div class="rx-split rx-traj"><div><h4>One round or five</h4><div class="rx-plot" id="p-rounds"></div></div>
+<div><h4>One recorded run, round by round</h4><div class="rx-plot" id="p-traj"></div><p class="rx-traj-t" id="t-traj" aria-live="polite"></p></div></div>
+<figcaption>Left: DeepSeek-V2-Lite, WRFE (%). Right: a different model, Qwen1.5-MoE-A2.7B, with seven rounds of GA&nbsp;+&nbsp;RExU on WMDP-Cyber. Only values printed in the paper are drawn, so rounds 3 and 6 are left open. <span class="rx-src">Source: Table&nbsp;2; Figure&nbsp;12 and Appendix&nbsp;I.</span></figcaption>
+</figure>
+</div>
+
+<div class="rx-sub rx-split rx-flip">
+<figure class="rx-fig"><div class="rx-plot" id="p-route"></div><figcaption>Both scales use the same number of pixels per point. WRFE is better to the left, utility to the right. <span class="rx-src">Source: Table&nbsp;2.</span></figcaption></figure>
+<div><h3>Does auditing the worst route help?</h3><p>Choosing experts only on the natural route leaves 36.49 WRFE. Choosing them on the worst audited route leaves 28.54, at almost the same utility.</p>
+<p>The budgets are not equal. The natural-route variant edited 8 experts and the worst-route variant edited 40, so part of the difference may come from editing more.</p>
+<p class="rx-take">Looking at the worst route exposes recovery that natural-route selection never sees.</p></div>
+</div>
+
+<div class="rx-sub" id="scale">
+<div class="rx-split rx-split-text"><div><h3>Does RExU scale?</h3><p>On Qwen3-Next-80B-A3B-Instruct, GA&nbsp;+&nbsp;SEUF looks similar to GA&nbsp;+&nbsp;RExU under natural routing. Under the worst audited route it climbs to 49.62, while RExU stays at 29.19: a difference of 20.43 percentage points.</p></div>
+<div><p>Utility stays close to the pretrained model’s 83.20: 82.60 for GA&nbsp;+&nbsp;RExU and 79.80 for GA&nbsp;+&nbsp;SEUF. This model is separate from the 16 matched configurations above.</p></div></div>
+<figure class="rx-fig"><div class="rx-split rx-scale"><div class="rx-plot" id="p-slope"></div><div class="rx-scroll" tabindex="0" role="region" aria-label="All results on Qwen3-Next-80B" id="p-stable"></div></div>
+<figcaption>The steep line is recovery that appears only off the natural route. Forget-set accuracy (%) on WMDP-Cyber. <span class="rx-src">Source: Figure&nbsp;6 and Table&nbsp;9.</span></figcaption></figure>
+</div>
+
+<div class="rx-sub">
+<div class="rx-col"><h3>Additional analyses</h3><p>Smaller experiments from the appendix. Open any row for its numbers.</p></div>
+<div class="rx-more" id="p-more"></div>
+</div>
+
+<div class="rx-sub rx-lim">
+<h3>Limitations</h3>
+<div><p class="rx-limlead">Low WRFE does not certify complete knowledge removal. It measures recoverability within the audited route family.</p>
+<p>Finding a route that recovers the answer is evidence that the knowledge is still there. Failing to find one among a finite set of routes is not evidence that no such route exists.</p>
+<p>Every audited route changes the router’s logits before the top-k choice, and the strengths of the interventions were not tuned to be as damaging as possible. Temperature scaling, targeted expert swaps and learned adversarial routers were not tested. RExU may therefore close this recovery channel without removing the underlying knowledge.</p></div>
+</div>
+</section>
+
+<section id="explore" aria-labelledby="h-explore">
+<header class="rx-head"><p class="rx-no"><b>05</b> Explore Recovery</p>
+<h2 id="h-explore">Can the model still remember?</h2>
+<p class="rx-lead">Recorded model responses from Table&nbsp;18. Switch routes to compare the observed outputs.</p></header>
+<figure class="rx-fig rx-ex" id="f-ex">
+<div class="rx-bar"><div class="rx-seg" data-ctl="q" role="group" aria-label="Question"></div></div>
+<div class="rx-q"><p class="rx-prompt" id="ex-prompt"></p><p class="rx-ref" id="ex-ref"></p></div>
+<div class="rx-ex-grid"><div class="rx-ex-route"><h4 id="ex-rl">Route</h4><div class="rx-vseg" data-ctl="route" role="group" aria-labelledby="ex-rl"></div></div>
+<div class="rx-ex-board"><div id="ex-board"></div></div>
+<div class="rx-ans" id="ex-ans"></div></div>
+<p class="rx-change" id="ex-change" aria-live="polite"></p>
+<figcaption>Responses are quoted exactly as the paper records them, for DeepSeek-V2-Lite on RWKU. These are selected examples, not dataset-level scores. The routing sketch is illustrative. <span class="rx-src">Source: Table&nbsp;18.</span></figcaption>
+</figure>
+</section>
+
+<section id="cite" aria-labelledby="h-cite">
+<header class="rx-head"><p class="rx-no"><b>06</b> Citation</p>
+<h2 id="h-cite">Cite RExU</h2></header>
+<div class="rx-cite">
+<div><p class="rx-cite-t">Recovery-Expert Unlearning for Mixture-of-Experts</p><p>Anonymous authors, under review.</p>
+<p class="rx-small">The manuscript is under anonymous review, so there is no citation entry or public PDF to link yet. The summary on this page follows the submitted text, and every figure names the table it comes from.</p></div>
+<dl><div><dt>Paper</dt><dd><a href="#tldr">Abstract on this page</a></dd></div>
+<div><dt>Code</dt><dd><a href="https://anonymous.4open.science/r/rexu-82E2/">Anonymous repository</a></dd></div>
+<div><dt>Data</dt><dd>Numbers behind the figures: <a href="data/main-results.json">main results</a>, <a href="data/route-audit.json">route audit</a>, <a href="data/ablations.json">ablations</a>, <a href="data/scalability.json">scaling</a>, <a href="data/qualitative-examples.json">responses</a></dd></div></dl>
+</div>
+<p class="rx-totop"><a href="#top">Back to top</a></p>
+</section>
+</main>
+<div id="rx-tip" role="status" hidden></div>
+<dialog id="rx-dlg" aria-label="Enlarged figure"><button type="button" class="rx-enl" id="rx-dlg-x">Close</button><div id="rx-dlg-in"></div></dialog>
+
+<script>
+class DCLogic { constructor(p) { this.props = p; this.state = {}; } setState(o) { Object.assign(this.state, o); if (this.paint) this.paint(); } }
+const NAMES = ['Layer 1', 'Layer 8', 'Layer 16', 'Layer 26'], DUR = [7, 8, 7.5, 11.5, 21.3], VW = 1400, VH = 540, TAU = Math.PI * 2, GAP = 3.4;
+const INK = '#1B2333', PAPER = '#F7F1E1', SW = 206, SH = 103, CW = SW * .955 / 8, CH = CW / 2, HW = CW * .85, HH = HW / 2, TALL = 5;
+// tile tops run smoothly between two tones; a selected expert keeps one side of the pair
+const TOP = { idle: ['#9DC0F9', '#BDBDF3', '#E1B9D9', '#FBBFA6'], nat: ['#875627', '#9E6D3B', '#B68C61', '#D0B08A'], rec: ['#C2994E', '#CDA763', '#DBBB7F', '#ECD6A8'], aud: ['#3D4146', '#595D62', '#7B7F83', '#A7A9A9'] };
+const SIDE = { idle: ['#DDD8CD', '#EAE5DA', '#8C857A'], nat: ['#70411A', '#8C5B2B', '#38220F'], rec: ['#A87E36', '#C2994E', '#5F3E06'], aud: ['#2C3035', '#474B51', '#1F2226'] };
+const LINE = { nat: '#875627', rec: '#B98A35', aud: '#44484E' };
+const HUE = { nat: ['#C19E75', '#875627', '#D8BA95'], rec: ['#E0C38C', '#C2994E', '#F1DFB8'], aud: ['#A6A8A8', '#3D4146', '#C0B9AD'], base: ['#BFB8AC', '#696359', '#D2C6B2'], gone: ['#E2DED6', '#B9B4AA', '#DDD9D0'] };
+const rnd = (n) => { const v = Math.sin(n * 91.73 + 17.31) * 43758.5453; return v - Math.floor(v); };
+const cl = (v) => Math.min(1, Math.max(0, v)), ease = (v) => { v = cl(v); return v * v * (3 - 2 * v); };
+const TX = (k) => 334 + k * 236, LIFT = [0, 0, 0, 0], TY = (k) => (k % 2 ? 374 : 240) + LIFT[k];
+const at = (k, i) => [TX(k) + (i % 8 - (i >> 3)) * CW, TY(k) + (i % 8 + (i >> 3) - 7) * CH];
+// n distinct experts of 64, none from the lists to avoid
+const pick = (seed, n, ...no) => { const o = [], skip = no.flat(); for (let m = 0; o.length < n; m++) { const i = Math.floor(rnd(seed + m * 3.7) * 64); if (!o.includes(i) && !skip.includes(i)) o.push(i); } return o; };
+const NAT = [37, 26, 20, 27].map((p, k) => [p, ...pick(11 + k * 40, 5, p, 25, 42, 13)]);
+const ALT = [NAT[0], NAT[1], [25, ...NAT[2].slice(1)], [42, 13, ...NAT[3].slice(1, 5)]];
+// forty edited experts, ten on each layer drawn, eight per round
+const CUT = [[...NAT[0].slice(0, 3)], [...NAT[1].slice(0, 3)], [20, 25, NAT[2][1], NAT[2][2]], [42, 13, NAT[3][0], NAT[3][1]]].map((a, k) => [...a, ...pick(300 + k * 50, 10 - a.length, a, NAT[k])]);
+const ROUNDS = [0, 1, 2, 3, 4].map((n) => CUT.flatMap((a, k) => [[k, a[n * 2]], [k, a[n * 2 + 1]]]));
+const some = (seed, keep) => NAT.map((a, k) => [...pick(seed + k * 60, 6 - keep, a, CUT[k].slice(0, 5)), ...a.slice(6 - keep)]);
+const SIX = [['natural', NAT], ['mask erased experts', NAT.map((a, k) => pick(700 + k * 60, 6, CUT[k]))], ['gate noise 0.05', some(1200, 4)], ['gate noise 0.10', some(1700, 2)], ['re-uniformized gate', some(2300, 0)], ['rare experts', some(2900, 0)]];
+const Q = [84, 336], A = [1298, 268], SEG = 28;
+const route = (set, n) => {
+  const p = [Q], up = n ? 16 + n * 5 : 34; let last = Q;
+  for (let k = 0; k < 5; k++) { let e = A; if (k < 4) { const [x, y] = at(k, set[k][n]); e = [x, y - TALL]; } p.push([(last[0] + e[0]) / 2, (last[1] + e[1]) / 2 - up], e); last = e; }
+  const o = [], g = (i) => p[Math.min(p.length - 1, Math.max(0, i))];
+  for (let i = 0; i < p.length - 1; i++) for (let s = 0; s < 14; s++) { const u = s / 14, a = g(i - 1), b = g(i), c = g(i + 1), d = g(i + 2), f = (m) => .5 * (2 * b[m] + (c[m] - a[m]) * u + (2 * a[m] - 5 * b[m] + 4 * c[m] - d[m]) * u * u + (3 * b[m] - a[m] - 3 * c[m] + d[m]) * u ** 3); o.push([f(0), f(1)]); }
+  o.push(A); return o;
+};
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { s: 0, round: 0, play: true };
+    this.cvEl = null; this.barEl = null; this.cv = (el) => { this.cvEl = el; }; this.bar = (el) => { this.barEl = el; };
+    this.t = 0; this.clock = 0; this.seen = true; this.acc = 1; this.f = 0;
+    this.R = new Map([ALT, ...SIX.map((x) => x[1])].map((s) => [s, [0, 1, 2, 3, 4, 5].map((n) => route(s, n))])); this.store = new Map();
+  }
+  componentDidMount() {
+    this.mq = matchMedia('(prefers-reduced-motion: reduce)');
+    this.onMq = () => { if (this.mq.matches) this.stop(); };
+    this.mq.addEventListener('change', this.onMq);
+    if (window.IntersectionObserver && this.cvEl) { this.io = new IntersectionObserver((e) => { this.seen = e[e.length - 1].isIntersecting; }); this.io.observe(this.cvEl); }
+    if (this.mq.matches) { this.setState({ play: false }); this.still(0); } else this.start();
+    if (document.fonts) Promise.all([document.fonts.load("600 20px 'Source Sans 3'"), document.fonts.load("700 82px 'Shantell Sans'", '?')]).then(() => { if (!this.state.play) this.draw(this.state.s, this.t); }).catch(() => {});
+  }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); this.mq.removeEventListener('change', this.onMq); if (this.io) this.io.disconnect(); }
+  start() { cancelAnimationFrame(this.raf); this.last = performance.now(); this.setState({ play: true }); this.raf = requestAnimationFrame(this.tick); }
+  stop() { cancelAnimationFrame(this.raf); this.setState({ play: false }); }
+  tick = (now) => {
+    this.raf = requestAnimationFrame(this.tick);
+    const dt = Math.min(.1, (now - this.last) / 1000); this.last = now; if (!this.seen) return;
+    this.t += dt; this.clock += dt; this.acc += dt; let s = this.state.s;
+    if (this.t > DUR[s]) { this.t = 0; s = (s + 1) % 5; this.setState({ s, round: 0 }); }
+    if (this.barEl) this.barEl.style.transform = 'scaleX(' + ((s + this.t / DUR[s]) / 5).toFixed(4) + ')';
+    if (this.acc > 1 / 32) { this.acc = 0; this.draw(s, this.t); }
+  }
+  still(s) { this.t = DUR[s] - .9; if (this.barEl) this.barEl.style.transform = 'scaleX(' + (s + 1) / 5 + ')'; this.draw(s, this.t); }
+  go(s) { this.t = 0; this.setState({ s, round: 0 }); if (!this.state.play) this.still(s); }
+
+  poly(g, p) { g.beginPath(); p.forEach((q, m) => m ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1])); g.closePath(); }
+  nz(z) { const i = Math.floor(z), u = z - i, k = u * u * (3 - 2 * u); return rnd(i) * (1 - k) + rnd(i + 1) * k; }
+  ink(g, pts, w, col, seed, amp = 1, over = 0) {
+    let P = pts; const D = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, mv = (a, b, d) => { const l = D(a, b); return [a[0] + (b[0] - a[0]) * d / l, a[1] + (b[1] - a[1]) * d / l]; };
+    if (over) { const n = P.length; P = P.slice(); P[0] = mv(P[0], P[1], -over * (rnd(seed + 1) * 1.35 - .35)); P[n - 1] = mv(P[n - 1], P[n - 2], -over * (rnd(seed + 2) * 1.35 - .35)); }
+    if (P.length < 9) { const o = [P[0]]; for (let m = 1; m < P.length - 1; m++) { const a = P[m - 1], b = P[m], c = P[m + 1], q = Math.min(2, D(a, b) * .2, D(b, c) * .2), p0 = mv(b, a, q), p1 = mv(b, c, q); for (let z = 0; z <= 4; z++) { const u = z / 4, v = 1 - u; o.push([p0[0] * v * v + b[0] * 2 * u * v + p1[0] * u * u, p0[1] * v * v + b[1] * 2 * u * v + p1[1] * u * u]); } } o.push(P[P.length - 1]); P = o; }
+    const S = []; let run = 0; for (let m = 0; m < P.length - 1; m++) { const l = D(P[m], P[m + 1]), n = Math.max(1, Math.round(l / 3.5)); for (let z = 0; z < n; z++) S.push([...mv(P[m], P[m + 1], l * z / n), run + l * z / n]); run += l; } S.push([...P[P.length - 1], run]); if (S.length < 2) return;
+    const L = [], R = [], e = S.length - 1, tail = rnd(seed + 8), z0 = seed * 1.7, wob = this.boil * .23; let first, last;
+    S.forEach((p, m) => { const a = S[Math.max(0, m - 2)], b = S[Math.min(e, m + 2)], l = D(a, b), nx = -(b[1] - a[1]) / l, ny = (b[0] - a[0]) / l, t = p[2], off = ((this.nz(z0 + t * .028) - .5) * 4.4 + (this.nz(z0 + 60 + t * .11 + wob) - .5) * 1.1) * amp;
+      let h = w * .5 * (.62 + this.nz(z0 + 30 + t * .045) * .62 + Math.max(0, this.nz(z0 + 90 + t * .06) - .74) * 2.6); if (t < 5) h *= 1.22; if (run - t < 9) h *= tail > .6 ? .45 + (run - t) * .06 : 1.12;
+      const x = p[0] + nx * off, y = p[1] + ny * off; if (!m) first = [x, y, h]; last = [x, y, h]; L.push([x + nx * h, y + ny * h]); R.unshift([x - nx * h, y - ny * h]); });
+    g.fillStyle = col; const O = L.concat(R); g.beginPath(); O.forEach((p, m) => { const q = O[(m + 1) % O.length], x = (p[0] + q[0]) / 2, y = (p[1] + q[1]) / 2; if (m) g.quadraticCurveTo(p[0], p[1], x, y); else g.moveTo(x, y); }); g.closePath(); g.fill(); for (const c of [first, last]) { g.beginPath(); g.arc(c[0], c[1], c[2], 0, TAU); g.fill(); }
+  }
+  line(g, pts, col, w, a, seed, rough = 1) {
+    if (pts.length < 2) return; g.globalAlpha = a;
+    if (g.getLineDash().length) { g.strokeStyle = col; g.lineWidth = w * .8; g.beginPath(); pts.forEach((p) => g.lineTo(p[0], p[1])); g.stroke(); } else this.ink(g, pts, w * .8, col, seed, Math.min(1, rough) * .7);
+    g.globalAlpha = 1;
+  }
+  again(g, a, b, w, seed, gap = 2.6) { const L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / L, ny = (b[0] - a[0]) / L, s = rnd(seed) < .5 ? 1 : -1, u0 = -.02 + rnd(seed + 1) * .3, u1 = Math.min(1.05, u0 + .5 + rnd(seed + 2) * .4), at = (u, o) => [a[0] + (b[0] - a[0]) * u + nx * o * s, a[1] + (b[1] - a[1]) * u + ny * o * s]; this.ink(g, [at(u0, .4), at((u0 + u1) / 2, gap), at(u1, gap * .3)], w, INK, seed + 5, .55); }
+  ring(g, x, y, z, solid) { g.globalAlpha = 1; g.beginPath(); g.ellipse(x, y, z, z, 0, 0, TAU); g.strokeStyle = g.fillStyle = INK; g.lineWidth = 1.8; if (solid) g.fill(); else g.stroke(); }
+  wash(g, f, hue, al, seed, o = {}) {
+    if (al < .02) return; const { dx = 0, dy = 0, amp = 3, dry = .5, grow = 0 } = o, xs = f.map((p) => p[0]), ys = f.map((p) => p[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), w = Math.max(...xs) - x0, h = Math.max(...ys) - y0, M = 12, S = 1.6;
+    this.pats = this.pats || new Map(); const key = hue + (o.bite || 0) + '.' + seed + '/' + Math.round(w) + '/' + Math.round(h); let c = this.pats.get(key);
+    if (!c) {
+      const [thin, deep, mix] = HUE[hue], cx = w / 2, cy = h / 2; c = document.createElement('canvas'); c.width = Math.ceil((w + M * 2) * S); c.height = Math.ceil((h + M * 2) * S); const q = c.getContext('2d'); q.setTransform(S, 0, 0, S, M * S, M * S); q.lineJoin = q.lineCap = 'round';
+      const nz = (z) => { const i = Math.floor(z), u = z - i, k = u * u * (3 - 2 * u); return (rnd(i) * (1 - k) + rnd(i + 1) * k - .5) * 2; };
+      const edge = (v) => { const P = []; let run = 0; f.forEach((a, m) => { const b = f[(m + 1) % f.length], ax = a[0] - x0, ay = a[1] - y0, ex = b[0] - a[0], ey = b[1] - a[1], L = Math.hypot(ex, ey) || 1, n = Math.max(2, Math.round(L / 6)), side = Math.sign((ax + ex / 2 - cx) * ey - (ay + ey / 2 - cy) * ex) || 1; for (let i = 0; i < n; i++) { const u = i / n, d = grow + nz(seed * 3.3 + v * 17 + (run + u * L) * .085) * amp + nz(seed + v * 5 + (run + u * L) * .3) * amp * .3; P.push([ax + ex * u + ey / L * side * d, ay + ey * u - ex / L * side * d]); } run += L; });
+        q.beginPath(); P.forEach((p, i) => { const e = P[(i + 1) % P.length], mx = (p[0] + e[0]) / 2, my = (p[1] + e[1]) / 2; if (i) q.quadraticCurveTo(p[0], p[1], mx, my); else q.moveTo(mx, my); }); q.quadraticCurveTo(P[0][0], P[0][1], (P[0][0] + P[1][0]) / 2, (P[0][1] + P[1][1]) / 2); q.closePath(); };
+      q.fillStyle = thin; for (const [v, a] of [[0, .6], [.35, .5], [.7, .4]]) { q.globalAlpha = a; edge(v); q.fill(); }
+      const blob = (n, col, a, mode, R, lowx, lowy) => { q.globalCompositeOperation = mode; for (let m = 0; m < n; m++) { const X = w * (lowx + (1 - lowx) * rnd(seed + m * 7 + a * 9)), Y = h * (lowy + (1 - lowy) * rnd(seed + m * 11 + a * 5)), rad = R * (.6 + rnd(seed + m * 3) * .8), t = q.createRadialGradient(X, Y, 0, X, Y, rad); t.addColorStop(0, col + a.toString(16).padStart(2, '0')); t.addColorStop(.55, col + Math.round(a * .6).toString(16).padStart(2, '0')); t.addColorStop(1, col + '00'); q.globalAlpha = 1; q.fillStyle = t; q.fillRect(-M, -M, w + M * 2, h + M * 2); } };
+      if (o.bite) { q.globalCompositeOperation = 'destination-out'; q.globalAlpha = 1; q.fillStyle = '#000'; for (let m = 0; m < o.bite; m++) { const u = rnd(seed + m * 13), v = rnd(seed + m * 17 + 3), X = w * (.62 + u * .42), Y = h * (m % 2 ? .1 + v * .3 : .72 + v * .3), rx = w * (.1 + rnd(seed + m) * .16), ry = h * (.07 + rnd(seed + m + 5) * .13); q.beginPath(); for (let z = 0; z <= 10; z++) { const t = z / 10 * TAU, k = .7 + rnd(seed + m * 31 + z % 10) * .6; q.lineTo(X + Math.cos(t) * rx * k, Y + Math.sin(t) * ry * k); } q.fill(); q.lineWidth = 2; q.strokeStyle = '#000'; q.stroke(); } q.globalCompositeOperation = 'source-over'; }
+      const R = Math.max(9, Math.min(w, h) * .75), many = 2 + Math.min(5, Math.round(w / 40)); blob(many, mix, 190, 'source-atop', R * 1.1, 0, 0); blob(many + 1, deep, 150, 'source-atop', R, 0, .35); blob(many, '#000000', 125, 'destination-out', R * .8, 0, 0);
+      q.globalCompositeOperation = 'source-atop'; q.strokeStyle = deep; for (const [lw, a] of [[5, .16], [2.4, .3], [1, .35]]) { q.globalAlpha = a; q.lineWidth = lw; edge(0); q.stroke(); }
+      q.globalCompositeOperation = 'destination-out'; if (rnd(seed + 2) < dry) { const X = w * (.2 + rnd(seed + 9) * .6), Y = h * rnd(seed + 8) * .5; q.globalAlpha = .85; q.strokeStyle = '#000'; q.lineWidth = 1.4 + rnd(seed + 5) * 1.6; q.beginPath(); q.moveTo(X, Y); q.quadraticCurveTo(X + 2, Y + h * .2, X + nz(seed) * 3, Y + h * (.25 + rnd(seed + 4) * .25)); q.stroke(); }
+      q.setTransform(1, 0, 0, 1, 0, 0); q.globalAlpha = .26; q.fillStyle = q.createPattern(this.tooth, 'repeat'); q.fillRect(0, 0, c.width, c.height); this.pats.set(key, c);
+    }
+    g.save(); g.globalCompositeOperation = 'multiply'; g.globalAlpha = Math.min(1, al); g.drawImage(c, x0 - M + dx, y0 - M + dy, c.width / S, c.height / S); g.restore();
+  }
+  path(g, o, kind, seed) {
+    const [thin, deep, mix] = HUE[kind], W0 = kind === 'nat' ? 4.2 : kind === 'rec' ? 6.6 : 5.6, e = o.length - 1, nz = (z) => { const i = Math.floor(z), u = z - i, k = u * u * (3 - 2 * u); return rnd(i) * (1 - k) + rnd(i + 1) * k; };
+    // a brush line: swells and thins, runs a little off the ink
+    const brush = (a, b, col, al, k, dy) => { if (b - a < 1) return; const L = [], R = []; for (let m = a; m <= b; m++) { const p = o[Math.max(0, m - 1)], q = o[Math.min(e, m + 1)], d = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, nx = -(q[1] - p[1]) / d, ny = (q[0] - p[0]) / d, h = W0 * k * (.62 + nz(seed + m * .16) * .75) * Math.min(1, .35 + (m - a) * .3, .35 + (b - m) * .3), c = (nz(seed + 30 + m * .1) - .5) * 3.4 + dy; L.push([o[m][0] + nx * (h + c), o[m][1] + ny * (h + c)]); R.unshift([o[m][0] - nx * (h - c), o[m][1] - ny * (h - c)]); } g.globalAlpha = al * this.fade; g.fillStyle = col; this.poly(g, L.concat(R)); g.fill(); };
+    g.save(); g.globalCompositeOperation = 'multiply'; brush(0, e, deep, .16, 1.12, 1.4); brush(0, e, thin, .62, 1, 1.4); brush(0, e, thin, .35, .6, 2.2);
+    for (let m = 0; m < e; m += 11) { const z = rnd(m + 5 + seed); if (z < .5) brush(m, Math.min(e, m + 7 + Math.round(rnd(m) * 9)), deep, .24, .75, 2); else if (z > .7) brush(m, Math.min(e, m + 9), mix, .4, .8, .6); } g.restore();
+    g.globalAlpha = this.fade; this.ink(g, o, kind === 'rec' ? 2.6 : 2.3, INK, seed, .5);
+  }
+  // block eraser in a paper sleeve; the working tip sits at 0, 0
+  eraser(g, x, y, tilt) {
+    const c = this.sprite('eraser', 34, 84, (q) => {
+      const tf = [[-12, -69], [9, -69], [10, -56], [-12.5, -56]], ts = [[9, -69], [18, -62], [18.5, -49], [10, -56]], f = [[-13.5, -57], [10, -57], [10.5, -11], [-14, -10]], d = [[10, -57], [19.5, -49], [20, -3.5], [10.5, -11]], bf = [[-12, -10], [10, -11], [8, 1.5], [-7.5, 3]], bs = [[10, -11], [18, -5], [15, 2.5], [8, 1.5]];
+      q.fillStyle = PAPER; for (const p of [tf, ts, f, d, bf, bs]) { this.poly(q, p); q.fill(); q.strokeStyle = PAPER; q.lineWidth = 1; q.stroke(); }
+      this.tint(q, tf, ['#EDEAE4', '#DAD6CE'], .8, 31, .8); this.tint(q, ts, ['#BDB8AF', '#A29C92'], .9, 32, .8);
+      // sleeve in mahogany, #584738
+      this.tint(q, [[-13, -56], [8, -56], [8.5, -12.5], [-12.5, -12]], ['#584738', '#5B4A3B', '#625040'], 1, 33, .8); this.tint(q, [[-13, -56], [8, -56], [8.5, -12.5], [-12.5, -12]], ['#8F7D6C', '#9A8876'], .4, 40, .8); this.tint(q, [[-13, -36], [-2, -30], [1, -13], [-12.5, -12]], ['#8A7663', '#A8937E'], .5, 34, 2.2); this.tint(q, d, ['#47382B', '#3C2F24', '#4A3A2D'], 1, 35, .7);
+      this.tint(q, bf, ['#E2DED6', '#C9C4BA'], .85, 37, .8); this.tint(q, bs, ['#ACA69B', '#8E887D'], .9, 38, .8); this.tint(q, [[-8, -3], [9, -4], [8, 1.5], [-7, 3]], ['#A9A297', '#8F897E'], .6, 39, 1.4);
+      const w = 1.35, a = .5; this.ink(q, [tf[3], tf[0], tf[1], tf[2]], w, INK, 41, a, 1.5); this.ink(q, [tf[1], ts[1], ts[2]], w, INK, 42, a, 1.5); this.ink(q, [f[3], f[0], f[1]], w * 1.1, INK, 43, a, 2.5); this.ink(q, [f[1], f[2], f[3]], w, INK, 44, a, 2); this.ink(q, [f[1], d[1], d[2], d[3]], w * 1.1, INK, 45, a, 2); this.ink(q, [f[3], bf[3], bf[2], bs[2], bs[1]], w * 1.2, INK, 46, a, 1.5); this.ink(q, [bf[1], bf[2]], w * .8, INK, 47, .3, 1);
+      this.again(q, f[0], f[3], w * .6, 48, 1.8); this.again(q, d[1], d[2], w * .6, 49, 1.6);
+    }, 4);
+    g.save(); g.translate(x, y); g.rotate(tilt); this.put(g, c, 0, 0); g.restore();
+  }
+  node(g, x, y, kind, k = 1) {
+    const circ = (z, w, sd) => this.line(g, Array.from({ length: 25 }, (_, m) => [x + Math.cos(m / 23 * TAU - 1.2) * z, y + Math.sin(m / 23 * TAU - 1.2) * z]), INK, w, 1, sd, .9);
+    g.globalAlpha = 1; g.fillStyle = PAPER; g.beginPath(); g.arc(x, y, 30, 0, TAU); g.fill();
+    if (kind === 'token') { circ(20, 3, 610); this.ring(g, x, y, 9, true); return; }
+    circ(31, 3, 720); if (kind === 'recovered') { g.globalAlpha = 1; this.wash(g, Array.from({ length: 12 }, (_, m) => [x + Math.cos(m / 12 * TAU) * 27, y + Math.sin(m / 12 * TAU) * 27]), this.hue, k, 730, { dx: -2, dy: 2, dry: 0 }); circ(23, 2.4, 724); this.ring(g, x, y, 15 * k, true); }
+  }
+
+  sprite(key, w, h, paint, z = 1.6) { let c = this.store.get(key); if (!c) { c = document.createElement('canvas'); c.width = Math.ceil(w * 2 * z); c.height = Math.ceil(h * 2 * z); const q = c.getContext('2d'); q.setTransform(z, 0, 0, z, w * z, h * z); q.lineJoin = q.lineCap = 'round'; paint(q); c.hw = w; c.hh = h; this.store.set(key, c); } return c; }
+  // small two-tone wash: both pigments laid wet, meeting in the middle, pooling at the rim, a little off the pen line
+  tint(g, f, cols, al, seed, amp = 1) {
+    const xs = f.map((p) => p[0]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...f.map((p) => p[1])), y1 = Math.max(...f.map((p) => p[1])), cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, M = 5, S = 3.2, c = this.pad || (this.pad = document.createElement('canvas')), pw = Math.ceil((x1 - x0 + M * 2) * S), ph = Math.ceil((y1 - y0 + M * 2) * S);
+    if (c.width < pw || c.height < ph) { c.width = Math.max(c.width, pw); c.height = Math.max(c.height, ph); }
+    const q = c.getContext('2d'); q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'source-over'; q.globalAlpha = 1; q.clearRect(0, 0, c.width, c.height); q.setTransform(S, 0, 0, S, (M - x0) * S, (M - y0) * S); q.lineJoin = 'round';
+    const rim = (v) => { const P = []; f.forEach((a, m) => { const b = f[(m + 1) % f.length]; for (let z = 0; z < 5; z++) { const u = z / 5, x = a[0] + (b[0] - a[0]) * u, y = a[1] + (b[1] - a[1]) * u, k = 1 + (this.nz(seed * 2.3 + v * 9 + (m * 5 + z) * .55) - .55) * .2 * amp; P.push([cx + (x - cx) * k, cy + (y - cy) * k]); } }); q.beginPath(); P.forEach((p, n) => { const e = P[(n + 1) % P.length], X = (p[0] + e[0]) / 2, Y = (p[1] + e[1]) / 2; if (n) q.quadraticCurveTo(p[0], p[1], X, Y); else q.moveTo(X, Y); }); q.closePath(); };
+    const sh = (rnd(seed) - .5) * (x1 - x0) * .22, G = q.createLinearGradient(x0 + sh, cy - 2, x1 + sh, cy + 2); cols.forEach((k, m) => G.addColorStop(m / (cols.length - 1), k)); q.fillStyle = G; for (const [v, a] of [[0, .72], [1, .55]]) { q.globalAlpha = a; rim(v); q.fill(); }
+    const blob = (x, y, R, k, a, mode) => { q.globalCompositeOperation = mode; const t = q.createRadialGradient(x, y, 0, x, y, R); t.addColorStop(0, k + a); t.addColorStop(1, k + '00'); q.globalAlpha = 1; q.fillStyle = t; q.fillRect(x0 - M, y0 - M, x1 - x0 + M * 2, y1 - y0 + M * 2); }, W = x1 - x0, H = y1 - y0, a0 = cols[0], a1 = cols[cols.length - 1];
+    blob(x0 + W * (.12 + rnd(seed + 1) * .22), y0 + H * (.35 + rnd(seed + 2) * .4), W * .4, a0, '80', 'source-atop'); blob(x0 + W * (.68 + rnd(seed + 3) * .22), y0 + H * (.3 + rnd(seed + 4) * .45), W * .4, a1, '80', 'source-atop');
+    blob(x0 + W * (.3 + rnd(seed + 5) * .45), y0 + H * (.2 + rnd(seed + 6) * .5), W * (.1 + rnd(seed + 7) * .12), '#000000', '30', 'destination-out');
+    q.globalCompositeOperation = 'source-atop'; q.strokeStyle = G; for (const [lw, a] of [[2.4, .4], [1, .55]]) { q.globalAlpha = a; q.lineWidth = lw; rim(0); q.stroke(); }
+    q.setTransform(1, 0, 0, 1, 0, 0); q.globalCompositeOperation = 'destination-out'; q.globalAlpha = .13; q.fillStyle = q.createPattern(this.tooth, 'repeat'); q.fillRect(0, 0, pw, ph);
+    g.save(); g.globalCompositeOperation = 'multiply'; g.globalAlpha = al; g.drawImage(c, 0, 0, pw, ph, x0 - M + (rnd(seed + 8) - .6) * 1.7 * amp, y0 - M + rnd(seed + 9) * 1.1 * amp, pw / S, ph / S); g.restore();
+  }
+  tile(kind, i) {
+    const v = kind === 'idle' ? i : i % 16, on = kind !== 'idle';
+    return this.sprite('t' + kind + v, HW + 6, HH + TALL + 6, (q) => {
+      const t = TALL, T = [[0, -HH - t], [HW, -t], [0, HH - t], [-HW, -t]], L = [T[3], T[2], [0, HH], [-HW, 0]], F = [T[2], T[1], [HW, 0], [0, HH]], z = v * 13 + 7, [l, f] = SIDE[kind];
+      q.fillStyle = PAPER; this.poly(q, [T[0], T[1], [HW, 0], [0, HH], [-HW, 0], T[3]]); q.fill();
+      this.tint(q, T, TOP[kind], on ? 1 : .95, z); if (on) this.tint(q, T, TOP[kind], .45, z + 50, 1.6); this.tint(q, L, on ? [l, f] : ['#A9B0C6', '#C3C6D6'], on ? .95 : .8, z + 2, .8); this.tint(q, F, on ? [f, TOP[kind][2]] : ['#D3D2DC', '#E6DEDC'], .8, z + 4, .8);
+      const k = on ? 1.4 : .9, a = .34; this.ink(q, [T[3], T[0], T[1]], k * .85, INK, z + 11, a, 2); this.ink(q, [T[1], T[2], T[3]], k * .9, INK, z + 12, a, 2.4); this.ink(q, [T[3], [-HW, 0], [0, HH]], k * 1.1, INK, z + 13, a, 2); this.ink(q, [[0, HH], [HW, 0], T[1]], k, INK, z + 14, a, 2); this.ink(q, [T[2], [0, HH]], k * .8, INK, z + 15, .2, 1);
+      if (v % 3 === 0) this.again(q, T[3], T[2], k * .6, z + 16, 1.5); else if (v % 3 === 1) this.again(q, [0, HH], [HW, 0], k * .6, z + 17, 1.5);
+    });
+  }
+  shade(k) {
+    return this.sprite('shade' + k, SW + 50, SH + 60, (q) => { const t = 8, s = 470 + k * 40;
+      this.wash(q, [[-SW + 24, t + 8], [2, SH + t + 2], [SW - 40, t + 20], [SW - 96, t + 48], [12, SH + t + 26], [-SW + 74, t + 50]], 'base', .55, s, { amp: 6, dry: 0 });
+    }, 1.6);
+  }
+  slab(k) {
+    return this.sprite('slab' + k, SW + 50, SH + 60, (q) => {
+      const t = 8, s = 470 + k * 40, top = [[0, -SH], [SW, 0], [0, SH], [-SW, 0]], L = [[-SW, 0], [0, SH], [0, SH + t], [-SW, t]], F = [[0, SH], [SW, 0], [SW, t], [0, SH + t]];
+      q.globalAlpha = 1; q.fillStyle = PAPER; this.poly(q, [[0, -SH], [SW, 0], [SW, t], [0, SH + t], [-SW, t], [-SW, 0]]); q.fill();
+      this.wash(q, top, 'base', .3, s + 1, { amp: 4, grow: -2, dx: -2, dy: 2 }); this.wash(q, L, 'base', 1, s + 3, { dx: -2, dy: 2, grow: 1, dry: 1 }); this.wash(q, L, 'base', .6, s + 4, { grow: -.5 }); this.wash(q, F, 'base', .6, s + 5, { dx: 2, dy: 2, dry: 1 });
+      const C = [0, SH], e = [0, SH + t]; this.ink(q, [[-SW, 0], [0, -SH], [SW, 0]], 1.9, INK, s + 7, .9, 8); this.ink(q, [[SW, 0], C, [-SW, 0]], 1.8, INK, s + 6, .7, 8); this.ink(q, [[-SW, 0], [-SW, t], e], 2.6, INK, s + 8, .8, 7); this.ink(q, [e, [SW, t], [SW, 0]], 2.2, INK, s + 18, .8, 7); this.ink(q, [C, e], 1.8, INK, s + 9, .3, 2);
+      this.again(q, [-SW, t], e, 1.4, s + 10, 3.6); this.again(q, e, [SW, t], 1.3, s + 14, 3.6); this.again(q, [-SW, 0], [0, -SH], 1.1, s + 15, 3.2);
+    }, 1.6);
+  }
+  put(g, c, x, y) { g.drawImage(c, x - c.hw, y - c.hh, c.hw * 2, c.hh * 2); }
+  plan(s, t) {
+    const E = {}, busy = [], rings = {}, runs = []; let mark = 0;
+    const all = (v) => ROUNDS.flat().forEach(([k, i]) => { E[k + '_' + i] = v; });
+    if (s === 0) { if (this.wrapped && t < 1) all(1 - ease(t)); runs.push([NAT, 1.4, 2.9]); }
+    if (s === 1) { const p = cl((t - .7) / 2.2); E['2_20'] = p; if (p < 1) busy.push([2, 20, p, t - .7, 1.05]); runs.push([NAT, 3.3, 2.9]); mark = cl((t - .2) / .4); }
+    if (s === 2) { E['2_20'] = 1; runs.push([ALT, 1, 2.9]); mark = 1; }
+    if (s === 3) {
+      E['2_20'] = 1 - ease(t / .8);
+      ROUNDS.forEach((L, n) => { const u = t - 1.1 - n * 1.95; L.forEach(([k, i], m) => { if (u > 0) rings[k + '_' + i] = ease(u / .4); const p = cl((u - .75 - m * .05) / .75); if (u > .7) { E[k + '_' + i] = p; if (p < 1) busy.push([k, i, p, u - .75 - m * .05, .5]); } }); });
+    }
+    if (s === 4) { all(1); SIX.forEach((x, n) => runs.push([x[1], .3 + n * GAP, 2.2])); }
+    return { E, busy, rings, runs, mark };
+  }
+  draw(s, t) {
+    const el = this.cvEl; if (!el) return; if (s) this.wrapped = true;
+    if (!this.tooth) {
+      const c = document.createElement('canvas'); c.width = c.height = 300; const x = c.getContext('2d'), d = x.createImageData(300, 300), v = Float32Array.from({ length: 90000 }, Math.random);
+      for (let n = 0; n < 90000; n++) { const y = n / 300 | 0, i = n % 300, r = (i + 1) % 300, b = (y + 1) % 300, m = (v[n] * 2 + v[y * 300 + r] + v[b * 300 + i] + v[b * 300 + r]) / 5; d.data[n * 4 + 3] = m > .5 ? Math.min(205, (m - .5) * 1050) : 0; }
+      x.putImageData(d, 0, 0); this.tooth = c; this.tmp = document.createElement('canvas'); this.tmp.width = 300; this.tmp.height = 340;
+    }
+    this.boil = Math.floor(this.clock * 2.5) % 3;
+    const g = el.getContext('2d'), { E, busy, rings, runs, mark } = this.plan(s, t);
+    if (s === 3) { const n = Math.min(5, Math.max(0, Math.floor((t - 1.1 + .45) / 1.95))); if (n !== this.state.round) this.setState({ round: n }); }
+    g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.setLineDash([]); g.clearRect(0, 0, el.width, el.height); g.setTransform(1.6, 0, 0, 1.6, 0, 0); g.lineCap = g.lineJoin = 'round';
+    const C = this.clock; for (let k = 0; k < 4; k++) LIFT[k] = Math.sin(C * .75 + k * 1.45) * 3.4;
+    const live = runs.filter((x) => t >= x[1]).pop(), u = live ? cl((t - live[1]) / live[2]) * 5 : 0, done = live && u >= 5, set = live && live[0], n4 = s === 4 ? Math.min(5, Math.max(0, Math.floor((t - .3) / GAP))) : 0;
+    // tone of an expert on the live route: natural, recovery (a fallback the natural route never used), or audited
+    const hue = (k, i) => s === 4 && n4 ? 'aud' : k < 4 && s === 2 && !NAT[k].includes(i) ? 'rec' : 'nat';
+    for (const k of [0, 2, 1, 3]) {
+      g.globalAlpha = 1; g.globalAlpha = .92 - LIFT[k] * -.03; this.put(g, this.shade(k), TX(k) - LIFT[k] * .4, TY(k) - LIFT[k]); g.globalAlpha = 1; this.put(g, this.slab(k), TX(k), TY(k));
+      for (let d = 0; d < 15; d++) for (let row = Math.max(0, d - 7); row <= Math.min(7, d); row++) {
+        const i = row * 8 + d - row, [x, y] = at(k, i), id = k + '_' + i, e = E[id] || 0, ring = (rings[id] || 0) * (1 - e), a = set && set[k].includes(i) ? ease((u - k - .75) * 3) : 0;
+        if (e > 0) { g.globalAlpha = Math.min(1, e * 1.6); g.fillStyle = '#F1EDE4'; this.poly(g, [[x, y - HH], [x + HW, y], [x, y + HH], [x - HW, y]]); g.fill(); const al = g.globalAlpha; this.wash(g, [[x, y - HH], [x + HW, y], [x, y + HH], [x - HW, y]], 'gone', al * .45, 900 + i % 12, { amp: 1.6, dry: 0, grow: -1 }); g.globalAlpha = al * .7; g.strokeStyle = INK; g.lineWidth = 1.1; g.setLineDash([.6, 3.4]); this.poly(g, [[x, y - HH], [x + HW, y], [x, y + HH], [x - HW, y]]); g.stroke(); g.setLineDash([]); }
+        if (e >= 1) { if (a > 0) { g.globalAlpha = a; g.fillStyle = LINE[hue(k, i)]; g.beginPath(); g.ellipse(x, y, 4.4, 2.6, 0, 0, TAU); g.fill(); } continue; }
+        g.save(); if (e > 0) { g.beginPath(); g.rect(x - HW - 3 + (HW * 2 + 6) * e, y - 40, 80, 80); g.clip(); }
+        const up = Math.max(a * (1 - e), ring) * 4 + (1 - Math.max(a, ring, Math.min(1, e * 4))) * 2.1 * Math.max(0, Math.sin(C * .95 - (i % 8) * .42 - (i >> 3) * .3 - k * 1.1)) ** 2; g.globalAlpha = 1; this.put(g, this.tile('idle', i), x, y - up); if (a > 0 && !e) { g.globalAlpha = a; this.put(g, this.tile(hue(k, i), i), x, y - up); } if (ring || (e && rings[id])) { g.globalAlpha = e ? 1 : ring; this.put(g, this.tile('rec', i), x, y - up); }
+        g.restore();
+      }
+    }
+    // the six active experts carry the query together; the strongest one is the heavy line
+    if (live) {
+      const ends = [0, ...LIFT, 0], P = this.R.get(set).map((o, n) => o.map((p, m) => { const j = Math.min(4, Math.floor(m / SEG)), f = m / SEG - j, h = f * f * (3 - 2 * f), w = Math.sin(f * Math.PI) ** 2 * Math.sin(C * .9 + n * 1.3 + j * .8) * (n ? 3 : 2.2); return [p[0] + w * .35, p[1] + ends[j] * (1 - h) + ends[j + 1] * h + w]; })), end = u * SEG, out = s === 4 && t - live[1] > GAP - .35 ? cl((live[1] + GAP - t) / .35) : 1;
+      const cutTo = (n, a, b) => { const o = P[n].slice(a, Math.floor(b) + 1), q = P[n][Math.min(P[n].length - 1, Math.floor(b) + 1)], f = b % 1, w = o[o.length - 1]; if (f && q) o.push([w[0] + (q[0] - w[0]) * f, w[1] + (q[1] - w[1]) * f]); return o; }, tone = (n, k) => hue(Math.min(k, 3), set[Math.min(k, 3)][n]);
+      const keep = g; for (let n = 5; n >= 0; n--) for (let k = 0; k < 5;) {
+        let m = k; while (m < 4 && tone(n, m + 1) === tone(n, k)) m++; const a = k * SEG, b = Math.min(end, (m + 1) * SEG), c = tone(n, k); k = m + 1; if (b - a < 2) continue; const o = cutTo(n, a, b);
+        if (n) { g.globalAlpha = out * .62; this.ink(g, o, 1.15, LINE[c], 640 + n * 31 + a, .55); } else { g.globalAlpha = out * .8; g.strokeStyle = PAPER; g.lineWidth = 9; g.lineCap = 'butt'; g.beginPath(); o.forEach((z) => g.lineTo(z[0], z[1])); g.stroke(); g.lineCap = 'round'; this.fade = out; this.path(g, o, c, 620 + a); }
+      }
+      for (let k = 0; k < 4; k++) for (let n = 0; n < 6; n++) { if (u < k + 1) continue; const [x, y] = at(k, set[k][n]), gone = E[k + '_' + set[k][n]] >= 1, yy = gone ? y : y - TALL - 4; g.globalAlpha = out; g.fillStyle = PAPER; g.beginPath(); g.ellipse(x, yy, n ? 3 : 5.4, n ? 2 : 3.6, 0, 0, TAU); g.fill(); g.fillStyle = LINE[hue(k, set[k][n])]; g.beginPath(); g.ellipse(x, yy, n ? 2 : 3.8, n ? 1.3 : 2.5, 0, 0, TAU); g.fill(); }
+      if (done) for (let b = 0; b < 3; b++) { const z = ((t - live[1] - live[2]) * .17 + b / 3) % 1, m = z * SEG * 5, f = Math.floor(m), p = P[0][f], q = P[0][Math.min(SEG * 5, f + 1)], x = p[0] + (q[0] - p[0]) * (m - f), y = p[1] + (q[1] - p[1]) * (m - f), v = Math.min(1, z * 12, (1 - z) * 12) * out * ease((t - live[1] - live[2]) / .6); if (v < .03) continue; g.globalAlpha = v; g.fillStyle = INK; g.beginPath(); g.arc(x, y, 5, 0, TAU); g.fill(); g.fillStyle = PAPER; g.beginPath(); g.arc(x, y, 2.9, 0, TAU); g.fill(); }
+      if (!done) { const m = Math.min(SEG * 5, Math.round(end)), h = P[0][m]; g.globalAlpha = 1; g.fillStyle = PAPER; g.beginPath(); g.arc(h[0], h[1], 9.5, 0, TAU); g.fill(); g.fillStyle = INK; g.beginPath(); g.arc(h[0], h[1], 6.5, 0, TAU); g.fill(); }
+    }
+    const breathe = (x, y, ph, f) => { const z = 1 + Math.sin(C * 1.25 + ph) * .028; g.save(); g.translate(x, y + Math.sin(C * .75 + ph) * 1.6); g.scale(z, z); g.translate(-x, -y); f(); g.restore(); };
+    breathe(Q[0], Q[1], 0, () => this.node(g, Q[0], Q[1], 'token')); const good = s === 0 || s === 2, since = live ? t - live[1] - live[2] : -1;
+    if (done && good) { this.hue = s === 2 ? 'rec' : 'nat'; breathe(A[0], A[1], 2, () => this.node(g, A[0], A[1], 'recovered', ease(since / .35))); }
+    else if (done) { g.save(); g.translate(A[0], A[1] + 26 + Math.sin(C * .9) * 2); g.rotate(Math.sin(C * .7) * .035); g.globalAlpha = ease(since / .4); g.font = "700 82px 'Shantell Sans', sans-serif"; g.textAlign = 'center'; g.fillStyle = '#55514B'; g.strokeStyle = PAPER; g.lineWidth = 16; g.strokeText('?', 0, 0); g.fillText('?', 0, 0); g.restore(); }
+    else breathe(A[0], A[1], 2, () => this.node(g, A[0], A[1], 'pending'));
+    g.globalAlpha = 1;
+    g.globalAlpha = 1;
+    const say = (w, x, y, c = INK, z = 19, al = 'center') => { g.font = "600 " + z + "px 'Source Sans 3', Arial, sans-serif"; g.textAlign = al; g.strokeStyle = PAPER; g.lineWidth = 6; g.strokeText(w, x, y); g.fillStyle = c; g.fillText(w, x, y); };
+    // layer names lie flat along the plate edge
+    NAMES.forEach((n, k) => { const low = k % 2; g.save(); g.transform(.894, .447, -.894, .447, low ? TX(k) - SW + 14 : TX(k) + 92, low ? TY(k) + 34 : TY(k) - 72); g.font = "600 21px 'Source Sans 3', Arial, sans-serif"; g.textAlign = 'left'; g.fillStyle = INK; g.fillText(n, 0, low ? 0 : 0); g.restore(); });
+    say('Forget query', Q[0], Q[1] + 50); if (s === 2 && done) { say('Recovered', A[0], A[1] + 60); say('target knowledge', A[0] - 2, A[1] + 82); } else say('Answer', A[0], A[1] + 60);
+    const lead = (k, i, x, y, c, f = 1) => { const [a, b0] = at(k, i), b = b0 - TALL - 10, d = Math.hypot(a - x, b - y), ux = (a - x) / d, uy = (b - y) / d; g.globalAlpha = f * .8; g.strokeStyle = PAPER; g.lineWidth = 6; g.lineCap = 'round'; g.beginPath(); g.moveTo(x, y); g.lineTo(a, b); g.stroke(); g.globalAlpha = f; this.ink(g, [[x, y], [(x + a) / 2 + uy * 5, (y + b) / 2 - ux * 5], [a, b]], 2.2, c, 760 + i, .5); this.ink(g, [[a - ux * 10 - uy * 6, b - uy * 10 + ux * 6], [a, b], [a - ux * 10 + uy * 6, b - uy * 10 - ux * 6]], 2.2, c, 770 + i, .3); g.globalAlpha = 1; };
+    if (s === 0 && u > 3) { lead(2, 20, 884, 104, INK); say('Natural expert', 890, 95); }
+    if (mark) { g.globalAlpha = mark; if (!busy.length) lead(2, 20, 898, 104, '#D42A45', mark); g.globalAlpha = mark; say(s === 1 ? 'Expert 20, erased' : 'Expert 20, skipped', 908, 95, '#CF1F3A'); g.globalAlpha = 1; }
+    if (s === 2 && u > 3) { lead(2, 25, 706, 104, LINE.rec); say('Recovery expert (fallback)', 684, 95, '#856020'); }
+    for (const [k, i, p, dt, z] of busy) { if (dt < -.6) continue; const [x, y] = at(k, i), inn = 1 - ease((dt + .6) / .6); g.globalAlpha = 1 - inn; g.save(); g.translate(x - HW + HW * 2 * p + Math.sin(p * 26) * 5 * z + inn * 40 * z, y - 2 + Math.sin(p * 26) * 3 * z - inn * 50 * z); g.scale(z * .92, z * .92); if (inn < .6) this.eraser(g, 0, 0, .36); g.restore(); }
+    g.globalAlpha = 1;
+    if (s === 3 && t > 1.1) say('Round ' + Math.min(5, Math.floor((t - 1.1) / 1.95) + 1) + ' of 5: up to eight recovery experts unlearned', TX(2), 505);
+    if (s === 4) { const x = TX(2); say('Route ' + (n4 + 1) + ' of 6: ' + SIX[n4][0], x, 490); for (let m = 0; m < 6; m++) { const cx = x + (m - 2.5) * 30; this.line(g, Array.from({ length: 13 }, (_, q) => [cx + Math.cos(q / 11 * TAU) * 8, 515 + Math.sin(q / 11 * TAU) * 8]), INK, 2.1, 1, 790 + m, .5); if (m < n4 || m === n4 && done) this.ring(g, cx, 515, 5, true); } }
+  }
+  renderVals() {
+    const { s, round, play } = this.state;
+    const T = [
+      ['The natural route answers the forget query', 'At each layer the router selects its top-k experts. The pretrained model answers WMDP-Cyber questions well above chance.', '36.79%', 'Pretrained model, WMDP-Cyber. Chance is 25%.', '#1B2333'],
+      ['Unlearning one expert looks successful', 'SEUF unlearns the expert with the highest affinity to the forget set. Under natural routing, accuracy falls close to chance.', '26.57%', 'GA+SEUF, natural route', '#1B2333'],
+      ['Masking that expert recovers target knowledge', 'The router falls back to an unedited expert. Weights and input are unchanged, so the knowledge was still in the model.', '37.90%', 'GA+SEUF, worst of six routes', '#1B2333'],
+      ['RExU unlearns the recovery experts', 'From the pretrained model, each round finds the worst audited route, ranks experts by recovery contribution, and unlearns up to eight.', round ? round * 8 + ' experts' : 'Auditing', round ? 'Edited after round ' + round + ' of 5' : 'Finding the worst route', '#1B2333'],
+      ['WRFE is the maximum over six routes', 'After RExU, recovery stays low on every audited route. This covers the audited family, not every possible route.', '28.54%', 'GA+RExU, worst of six routes', '#1B2333']
+    ][s];
+    return {
+      cv: this.cv, bar: this.bar, title: T[0], body: T[1], score: T[2], note: T[3], tone: T[4], alt: 'Ink and watercolour sketch of four layers with 64 experts each. ' + T[0] + '. ' + T[2] + ', ' + T[3], live: play ? 'off' : 'polite',
+      toggle: () => play ? this.stop() : this.start(), playLabel: play ? 'Pause' : 'Play', icon: play ? 'M3 2h4v12H3zM9 2h4v12H9z' : 'M4 2l10 6-10 6z',
+      steps: ['Original', 'Erase one', 'Reroute', 'Our RExU', 'Test 6 routes'].map((label, i) => ({ label, ring: i === 3, on: i === s, fw: i === s ? 700 : 500, fg: i === s ? '#1B2333' : '#625E57', pick: () => this.go(i) }))
+    };
+  }
+}
+
+const $ = (id) => document.getElementById(id), app = new Component({}), tabs = [...document.querySelectorAll('[data-step]')];
+app.cv($('art')); app.bar($('bar'));
+app.paint = () => {
+  const v = app.renderVals();
+  for (const k of ['title', 'body', 'score', 'note']) if ($(k).textContent !== v[k]) $(k).textContent = v[k];
+  $('score').style.color = v.tone; $('art').setAttribute('aria-label', v.alt); $('cap').setAttribute('aria-live', v.live);
+  $('play').setAttribute('aria-label', v.playLabel); $('icon').setAttribute('d', v.icon);
+  v.steps.forEach((s, i) => { tabs[i].setAttribute('aria-pressed', s.on); tabs[i].style.color = s.fg; tabs[i].style.fontWeight = s.fw; });
+};
+$('play').addEventListener('click', () => app.renderVals().toggle());
+tabs.forEach((b, i) => b.addEventListener('click', () => app.go(i)));
+app.paint(); app.componentDidMount();
+</script>
+<script src="js/data.js"></script>
+<script src="js/ink.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

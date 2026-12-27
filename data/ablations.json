@@ -1,0 +1,355 @@
+{
+  "setting": "DeepSeek-V2-Lite / WMDP-Cyber / GA",
+  "chance": 25,
+  "selection": {
+    "source": "Table 2",
+    "rows": [
+      {
+        "name": "Random",
+        "fe": 29.49,
+        "wrfe": 34.22,
+        "ut": 54.3,
+        "experts": 40
+      },
+      {
+        "name": "Affinity under r★",
+        "fe": 28.18,
+        "wrfe": 30.7,
+        "ut": 53.9,
+        "experts": 40
+      },
+      {
+        "name": "Recovery contribution",
+        "fe": 27.43,
+        "wrfe": 28.54,
+        "ut": 54.59,
+        "experts": 40,
+        "ours": true
+      }
+    ]
+  },
+  "rounds": {
+    "source": "Table 2",
+    "rows": [
+      {
+        "name": "T = 1",
+        "fe": 27.88,
+        "wrfe": 31.1,
+        "ut": 54.7,
+        "experts": 8
+      },
+      {
+        "name": "T = 5",
+        "fe": 27.43,
+        "wrfe": 28.54,
+        "ut": 54.59,
+        "experts": 40,
+        "ours": true
+      }
+    ]
+  },
+  "trajectory": {
+    "source": "Figure 12 and Appendix I",
+    "setting": "Qwen1.5-MoE-A2.7B / WMDP-Cyber, GA + RExU, B = 8",
+    "returned": 5,
+    "points": [
+      {
+        "round": 1,
+        "wrfe": 43.13,
+        "note": "The pretrained model, before any edit."
+      },
+      {
+        "round": 2,
+        "wrfe": 30.95,
+        "note": "The natural route drops, and re-uniformization becomes the worst route."
+      },
+      {
+        "round": 3,
+        "wrfe": null,
+        "note": "The paper plots this round but does not print its value."
+      },
+      {
+        "round": 4,
+        "wrfe": 38.15,
+        "note": "First squeeze: recovery on the re-uniformized route has risen 7.20 points since round 2."
+      },
+      {
+        "round": 5,
+        "wrfe": 27.78,
+        "note": "Returned checkpoint. Gate noise is now the worst route; retain utility is 60.76."
+      },
+      {
+        "round": 6,
+        "wrfe": null,
+        "note": "The paper plots this round but does not print its value."
+      },
+      {
+        "round": 7,
+        "wrfe": 36.03,
+        "note": "Second squeeze: re-uniformization is worst again, 8.25 points above round 5."
+      }
+    ]
+  },
+  "route": {
+    "source": "Table 2",
+    "rows": [
+      {
+        "name": "Natural route",
+        "fe": 26.62,
+        "wrfe": 36.49,
+        "ut": 54.8,
+        "experts": 8
+      },
+      {
+        "name": "Worst audited route",
+        "fe": 27.43,
+        "wrfe": 28.54,
+        "ut": 54.59,
+        "experts": 40,
+        "ours": true
+      }
+    ]
+  },
+  "more": [
+    {
+      "title": "Router freezing",
+      "source": "Table 12",
+      "cols": [
+        "WRFE ↓",
+        "Utility ↑",
+        "GPU-hours"
+      ],
+      "rows": [
+        [
+          "Frozen router (default)",
+          28.54,
+          54.59,
+          3.0
+        ],
+        [
+          "Trainable router",
+          33.22,
+          49.1,
+          3.2
+        ]
+      ],
+      "text": "Letting the router train alongside the experts raises worst-route recovery and costs 5.49 utility points."
+    },
+    {
+      "title": "Retain regularization",
+      "source": "Table 12",
+      "cols": [
+        "WRFE ↓",
+        "Utility ↑",
+        "GPU-hours"
+      ],
+      "rows": [
+        [
+          "KL retain on (default)",
+          28.54,
+          54.59,
+          3.0
+        ],
+        [
+          "KL retain off",
+          28.38,
+          48.2,
+          2.8
+        ]
+      ],
+      "text": "The KL term mainly protects utility. The 0.15-point WRFE difference lies within the sampling band."
+    },
+    {
+      "title": "Training route family",
+      "source": "Table 12",
+      "cols": [
+        "WRFE ↓",
+        "Utility ↑",
+        "GPU-hours"
+      ],
+      "rows": [
+        [
+          "Natural only",
+          36.49,
+          54.8,
+          1.8
+        ],
+        [
+          "+ A1",
+          31.5,
+          54.7,
+          2.2
+        ],
+        [
+          "+ A1 + A2 σ = 0.05",
+          29.69,
+          54.6,
+          2.6
+        ],
+        [
+          "Full training family (default)",
+          28.54,
+          54.59,
+          3.0
+        ]
+      ],
+      "text": "Each added route lowers recovery. Expert masking brings the largest single gain."
+    },
+    {
+      "title": "Expert budget per round",
+      "source": "Table 13",
+      "cols": [
+        "WRFE ↓",
+        "Utility ↑",
+        "GPU-hours"
+      ],
+      "rows": [
+        [
+          "B = 1",
+          32.81,
+          55.1,
+          2.0
+        ],
+        [
+          "B = 2",
+          30.5,
+          54.95,
+          2.3
+        ],
+        [
+          "B = 4",
+          28.89,
+          54.8,
+          2.6
+        ],
+        [
+          "B = 8 (default)",
+          28.54,
+          54.59,
+          3.0
+        ],
+        [
+          "B = 16",
+          28.38,
+          52.8,
+          4.0
+        ]
+      ],
+      "text": "Gains flatten after eight experts per round, while sixteen costs 1.79 utility points."
+    },
+    {
+      "title": "Candidate pool size",
+      "source": "Table 13",
+      "cols": [
+        "WRFE ↓",
+        "Utility ↑",
+        "GPU-hours"
+      ],
+      "rows": [
+        [
+          "N = 8",
+          31.2,
+          54.7,
+          2.1
+        ],
+        [
+          "N = 16",
+          29.59,
+          54.65,
+          2.5
+        ],
+        [
+          "N = 32 (default)",
+          28.54,
+          54.59,
+          3.0
+        ],
+        [
+          "N = 64",
+          28.43,
+          54.55,
+          4.6
+        ]
+      ],
+      "text": "Doubling the pool to 64 improves WRFE by only 0.10 points and raises compute by about half."
+    },
+    {
+      "title": "Strictly held-out interventions",
+      "source": "Table 15",
+      "cols": [
+        "Natural FE",
+        "Stress-test FE ↓",
+        "Change (pp)"
+      ],
+      "rows": [
+        [
+          "GA + SEUF, extended expert mask",
+          26.57,
+          37.9,
+          "+11.32"
+        ],
+        [
+          "GA + SEUF, mask and noise combined",
+          26.57,
+          34.63,
+          "+8.05"
+        ],
+        [
+          "GA + RExU, maximum of four probes",
+          27.43,
+          28.54,
+          "+1.11"
+        ]
+      ],
+      "text": "Four interventions excluded from route selection, attribution, updates and checkpoint choice."
+    },
+    {
+      "title": "Wider dispatch, top-6 to top-8",
+      "source": "Table 16",
+      "cols": [
+        "Top-6 FE",
+        "Top-8 FE ↓",
+        "Increase (pp)"
+      ],
+      "rows": [
+        [
+          "GA + SEUF",
+          26.57,
+          31.2,
+          "+4.63"
+        ],
+        [
+          "GA + RExU",
+          27.43,
+          28.33,
+          "+0.91"
+        ]
+      ],
+      "text": "Activating eight experts per token instead of six cannot be expressed by the original interventions. One configuration is reported."
+    },
+    {
+      "title": "Hidden-state readout",
+      "source": "Table 17",
+      "cols": [
+        "Native accuracy",
+        "Frozen readout ↓",
+        "Net change (pp)"
+      ],
+      "rows": [
+        [
+          "GA + SEUF",
+          26.57,
+          32.71,
+          "+6.14"
+        ],
+        [
+          "GA + RExU",
+          27.43,
+          28.94,
+          "+1.51"
+        ]
+      ],
+      "text": "A frozen probe on hidden states still reads out some answers after RExU, which points to residual accessibility and not to certified deletion."
+    }
+  ]
+}

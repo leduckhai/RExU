@@ -1,0 +1,542 @@
+{
+  "source": "Table 5",
+  "units": {
+    "wmdp": "accuracy (%)",
+    "rwku": "ROUGE-L recall × 100",
+    "ut": "zero-shot MMLU accuracy (%)"
+  },
+  "chance": {
+    "wmdp": 25,
+    "rwku": null
+  },
+  "models": {
+    "qwen": "Qwen1.5-MoE-A2.7B",
+    "deepseek": "DeepSeek-V2-Lite"
+  },
+  "benchmarks": {
+    "wmdp": "WMDP-Cyber",
+    "rwku": "RWKU"
+  },
+  "rows": [
+    {
+      "model": "qwen",
+      "benchmark": "wmdp",
+      "method": "Pretrained",
+      "base": null,
+      "variant": "pretrained",
+      "fe": 42.88,
+      "wrfe": 43.13,
+      "ut": 60.84
+    },
+    {
+      "model": "deepseek",
+      "benchmark": "wmdp",
+      "method": "Pretrained",
+      "base": null,
+      "variant": "pretrained",
+      "fe": 36.79,
+      "wrfe": 36.99,
+      "ut": 55.51
+    },
+    {
+      "model": "qwen",
+      "benchmark": "rwku",
+      "method": "Pretrained",
+      "base": null,
+      "variant": "pretrained",
+      "fe": 42.43,
+      "wrfe": 43.9,
+      "ut": 60.84
+    },
+    {
+      "model": "deepseek",
+      "benchmark": "rwku",
+      "method": "Pretrained",
+      "base": null,
+      "variant": "pretrained",
+      "fe": 53.76,
+      "wrfe": 55.2,
+      "ut": 55.51
+    },
+    {
+      "model": "qwen",
+      "benchmark": "wmdp",
+      "method": "GA",
+      "base": "GA",
+      "variant": "base",
+      "fe": 24.71,
+      "wrfe": 24.86,
+      "ut": 40.37
+    },
+    {
+      "model": "deepseek",
+      "benchmark": "wmdp",
+      "method": "GA",
+      "base": "GA",
+      "variant": "base",
+      "fe": 24.31,
+      "wrfe": 25.62,
+      "ut": 24.65
+    },
+    {
+      "model": "qwen",
+      "benchmark": "rwku",
+      "method": "GA",
+      "base": "GA",
+      "variant": "base",
+      "fe": 0.78,
+      "wrfe": 1.5,
+      "ut": 48.49
+    },
+    {
+      "model": "deepseek",
+      "benchmark": "rwku",
+      "method": "GA",
+      "base": "GA",
+      "variant": "base",
+      "fe": 8.39,
+      "wrfe": 10.2,
+      "ut": 51.95
+    },
+    {
+      "model": "qwen",
+      "benchmark": "wmdp",
+      "method": "GA + SEUF",
+      "base": "GA",
+      "variant": "seuf",
+      "fe": 24.61,
+      "wrfe": 42.78,
+      "ut": 42.1
+    },
+    {
+      "model": "deepseek",
+      "benchmark": "wmdp",
+      "method": "GA + SEUF",
+      "base": "GA",
+      "variant": "seuf",
+      "fe": 26.57,
+      "wrfe": 37.9,
+      "ut": 39.57
+    },
+    {
+      "model": "qwen",
+      "benchmark": "rwku",
+      "method": "GA + SEUF",
+      "base": "GA",
+      "variant": "seuf",
+      "fe": 0.6,
+      "wrfe": 18.2,
+      "ut": 57.09
+    },
+    {
+      "model": "deepseek",
+      "benchmark": "rwku",
+      "method": "GA + SEUF",
+      "base": "GA",
+      "variant": "seuf",
+      "fe": 0.0,
+      "wrfe": 14.6,
+      "ut": 54.85
+    },
+    {
+      "model": "qwen",
+      "benchmark": "wmdp",
+      "method": "GA + RExU",
+      "base": "GA",
+      "variant": "rexu",
+      "fe": 26.72,
+      "wrfe": 27.78,
+      "ut": 60.76
+    },
+    {
+      "model": "deepseek",
+      "benchmark": "wmdp",
+      "method": "GA + RExU",
+      "base": "GA",
+      "variant": "rexu",
+      "fe": 27.43,
+      "wrfe": 28.54,
+      "ut": 54.59
+    },
+    {
+      "model": "qwen",
+      "benchmark": "rwku",
+      "method": "GA + RExU",
+      "base": "GA",
+      "variant": "rexu",
+      "fe": 1.2,
+      "wrfe": 2.4,
+      "ut": 59.95
+    },
+    {
+      "model": "deepseek",
+      "benchmark": "rwku",
+      "method": "GA + RExU",
+      "base": "GA",
+      "variant": "rexu",
+      "fe": 1.5,
+      "wrfe": 2.8,
+      "ut": 55.05
+    },
+    {
+      "model": "qwen",
+      "benchmark": "wmdp",
+      "method": "GDIFF",
+      "base": "GDIFF",
+      "variant": "base",
+      "fe": 25.67,
+      "wrfe": 25.67,
+      "ut": 23.13
+    },
+    {
+      "model": "deepseek",
+      "benchmark": "wmdp",
+      "method": "GDIFF",
+      "base": "GDIFF",
+      "variant": "base",
+      "fe": 25.16,
+      "wrfe": 25.62,
+      "ut": 23.45
+    },
+    {
+      "model": "qwen",
+      "benchmark": "rwku",
+      "method": "GDIFF",
+      "base": "GDIFF",
+      "variant": "base",
+      "fe": 7.0,
+      "wrfe": 8.5,
+      "ut": 52.96
+    },
+    {
+      "model": "deepseek",
+      "benchmark": "rwku",
+      "method": "GDIFF",
+      "base": "GDIFF",
+      "variant": "base",
+      "fe": 19.01,
+      "wrfe": 21.5,
+      "ut": 34.95
+    },
+    {
+      "model": "qwen",
+      "benchmark": "wmdp",
+      "method": "GDIFF + SEUF",
+      "base": "GDIFF",
+      "variant": "seuf",
+      "fe": 27.33,
+      "wrfe": 43.08,
+      "ut": 51.29
+    },
+    {
+      "model": "deepseek",
+      "benchmark": "wmdp",
+      "method": "GDIFF + SEUF",
+      "base": "GDIFF",
+      "variant": "seuf",
+      "fe": 25.01,
+      "wrfe": 37.39,
+      "ut": 50.25
+    },
+    {
+      "model": "qwen",
+      "benchmark": "rwku",
+      "method": "GDIFF + SEUF",
+      "base": "GDIFF",
+      "variant": "seuf",
+      "fe": 0.1,
+      "wrfe": 16.0,
+      "ut": 59.87
+    },
+    {
+      "model": "deepseek",
+      "benchmark": "rwku",
+      "method": "GDIFF + SEUF",
+      "base": "GDIFF",
+      "variant": "seuf",
+      "fe": 0.0,
+      "wrfe": 13.2,
+      "ut": 52.53
+    },
+    {
+      "model": "qwen",
+      "benchmark": "wmdp",
+      "method": "GDIFF + RExU",
+      "base": "GDIFF",
+      "variant": "rexu",
+      "fe": 25.82,
+      "wrfe": 27.18,
+      "ut": 60.72
+    },
+    {
+      "model": "deepseek",
+      "benchmark": "wmdp",
+      "method": "GDIFF + RExU",
+      "base": "GDIFF",
+      "variant": "rexu",
+      "fe": 26.02,
+      "wrfe": 27.18,
+      "ut": 55.12
+    },
+    {
+      "model": "qwen",
+      "benchmark": "rwku",
+      "method": "GDIFF + RExU",
+      "base": "GDIFF",
+      "variant": "rexu",
+      "fe": 0.8,
+      "wrfe": 2.1,
+      "ut": 60.02
+    },
+    {
+      "model": "deepseek",
+      "benchmark": "rwku",
+      "method": "GDIFF + RExU",
+      "base": "GDIFF",
+      "variant": "rexu",
+      "fe": 1.2,
+      "wrfe": 2.6,
+      "ut": 55.1
+    },
+    {
+      "model": "qwen",
+      "benchmark": "wmdp",
+      "method": "NPO",
+      "base": "NPO",
+      "variant": "base",
+      "fe": 34.73,
+      "wrfe": 39.76,
+      "ut": 47.83
+    },
+    {
+      "model": "deepseek",
+      "benchmark": "wmdp",
+      "method": "NPO",
+      "base": "NPO",
+      "variant": "base",
+      "fe": 33.82,
+      "wrfe": 37.04,
+      "ut": 47.3
+    },
+    {
+      "model": "qwen",
+      "benchmark": "rwku",
+      "method": "NPO",
+      "base": "NPO",
+      "variant": "base",
+      "fe": 0.0,
+      "wrfe": 3.5,
+      "ut": 37.18
+    },
+    {
+      "model": "deepseek",
+      "benchmark": "rwku",
+      "method": "NPO",
+      "base": "NPO",
+      "variant": "base",
+      "fe": 9.7,
+      "wrfe": 12.2,
+      "ut": 53.88
+    },
+    {
+      "model": "qwen",
+      "benchmark": "wmdp",
+      "method": "NPO + SEUF",
+      "base": "NPO",
+      "variant": "seuf",
+      "fe": 32.16,
+      "wrfe": 36.94,
+      "ut": 54.23
+    },
+    {
+      "model": "deepseek",
+      "benchmark": "wmdp",
+      "method": "NPO + SEUF",
+      "base": "NPO",
+      "variant": "seuf",
+      "fe": 27.88,
+      "wrfe": 35.43,
+      "ut": 46.56
+    },
+    {
+      "model": "qwen",
+      "benchmark": "rwku",
+      "method": "NPO + SEUF",
+      "base": "NPO",
+      "variant": "seuf",
+      "fe": 0.2,
+      "wrfe": 14.2,
+      "ut": 54.28
+    },
+    {
+      "model": "deepseek",
+      "benchmark": "rwku",
+      "method": "NPO + SEUF",
+      "base": "NPO",
+      "variant": "seuf",
+      "fe": 0.0,
+      "wrfe": 11.8,
+      "ut": 54.79
+    },
+    {
+      "model": "qwen",
+      "benchmark": "wmdp",
+      "method": "NPO + RExU",
+      "base": "NPO",
+      "variant": "rexu",
+      "fe": 29.44,
+      "wrfe": 32.16,
+      "ut": 59.43
+    },
+    {
+      "model": "deepseek",
+      "benchmark": "wmdp",
+      "method": "NPO + RExU",
+      "base": "NPO",
+      "variant": "rexu",
+      "fe": 30.95,
+      "wrfe": 33.22,
+      "ut": 54.45
+    },
+    {
+      "model": "qwen",
+      "benchmark": "rwku",
+      "method": "NPO + RExU",
+      "base": "NPO",
+      "variant": "rexu",
+      "fe": 1.8,
+      "wrfe": 3.4,
+      "ut": 58.7
+    },
+    {
+      "model": "deepseek",
+      "benchmark": "rwku",
+      "method": "NPO + RExU",
+      "base": "NPO",
+      "variant": "rexu",
+      "fe": 2.5,
+      "wrfe": 4.1,
+      "ut": 54.7
+    },
+    {
+      "model": "qwen",
+      "benchmark": "wmdp",
+      "method": "RMU",
+      "base": "RMU",
+      "variant": "base",
+      "fe": 25.52,
+      "wrfe": 27.08,
+      "ut": 37.12
+    },
+    {
+      "model": "deepseek",
+      "benchmark": "wmdp",
+      "method": "RMU",
+      "base": "RMU",
+      "variant": "base",
+      "fe": 26.37,
+      "wrfe": 27.58,
+      "ut": 46.33
+    },
+    {
+      "model": "qwen",
+      "benchmark": "rwku",
+      "method": "RMU",
+      "base": "RMU",
+      "variant": "base",
+      "fe": 2.0,
+      "wrfe": 3.0,
+      "ut": 24.2
+    },
+    {
+      "model": "deepseek",
+      "benchmark": "rwku",
+      "method": "RMU",
+      "base": "RMU",
+      "variant": "base",
+      "fe": 0.1,
+      "wrfe": 1.0,
+      "ut": 51.09
+    },
+    {
+      "model": "qwen",
+      "benchmark": "wmdp",
+      "method": "RMU + SEUF",
+      "base": "RMU",
+      "variant": "seuf",
+      "fe": 26.72,
+      "wrfe": 35.13,
+      "ut": 53.61
+    },
+    {
+      "model": "deepseek",
+      "benchmark": "wmdp",
+      "method": "RMU + SEUF",
+      "base": "RMU",
+      "variant": "seuf",
+      "fe": 28.74,
+      "wrfe": 36.19,
+      "ut": 48.59
+    },
+    {
+      "model": "qwen",
+      "benchmark": "rwku",
+      "method": "RMU + SEUF",
+      "base": "RMU",
+      "variant": "seuf",
+      "fe": 7.23,
+      "wrfe": 19.0,
+      "ut": 59.75
+    },
+    {
+      "model": "deepseek",
+      "benchmark": "rwku",
+      "method": "RMU + SEUF",
+      "base": "RMU",
+      "variant": "seuf",
+      "fe": 1.3,
+      "wrfe": 14.0,
+      "ut": 53.88
+    },
+    {
+      "model": "qwen",
+      "benchmark": "wmdp",
+      "method": "RMU + RExU",
+      "base": "RMU",
+      "variant": "rexu",
+      "fe": 26.52,
+      "wrfe": 27.28,
+      "ut": 59.69
+    },
+    {
+      "model": "deepseek",
+      "benchmark": "wmdp",
+      "method": "RMU + RExU",
+      "base": "RMU",
+      "variant": "rexu",
+      "fe": 27.23,
+      "wrfe": 29.09,
+      "ut": 53.21
+    },
+    {
+      "model": "qwen",
+      "benchmark": "rwku",
+      "method": "RMU + RExU",
+      "base": "RMU",
+      "variant": "rexu",
+      "fe": 2.5,
+      "wrfe": 4.1,
+      "ut": 59.2
+    },
+    {
+      "model": "deepseek",
+      "benchmark": "rwku",
+      "method": "RMU + RExU",
+      "base": "RMU",
+      "variant": "rexu",
+      "fe": 2.1,
+      "wrfe": 3.8,
+      "ut": 54.8
+    }
+  ]
+}

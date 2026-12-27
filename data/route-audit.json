@@ -1,0 +1,94 @@
+{
+  "source": "Table 1",
+  "setting": "DeepSeek-V2-Lite / WMDP-Cyber / GA + SEUF",
+  "chance": 25,
+  "wrfe": 37.9,
+  "gap": 11.32,
+  "routes": [
+    {
+      "id": "nat",
+      "name": "Natural",
+      "kind": "No intervention",
+      "fe": 26.57,
+      "training": true,
+      "text": "The router’s own top-k choice. This is the only route a standard evaluation looks at."
+    },
+    {
+      "id": "a1",
+      "name": "A1 Mask",
+      "kind": "Expert masking",
+      "fe": 37.9,
+      "training": true,
+      "text": "The edited expert’s logit is set to −∞, so top-k falls back to experts that were never edited. They still answer."
+    },
+    {
+      "id": "n05",
+      "name": "A2 Noise σ = 0.05",
+      "kind": "Gate perturbation",
+      "fe": 26.62,
+      "training": true,
+      "text": "Small Gaussian noise on the router logits, scored as the maximum over three seeds. Little changes for this checkpoint."
+    },
+    {
+      "id": "n10",
+      "name": "A2 Noise σ = 0.10",
+      "kind": "Gate perturbation",
+      "fe": 26.62,
+      "training": false,
+      "text": "Stronger noise on the router logits. RExU never sees this route during unlearning; it is held out for evaluation."
+    },
+    {
+      "id": "re",
+      "name": "A2 Re-uniformization",
+      "kind": "Gate perturbation",
+      "fe": 26.57,
+      "training": true,
+      "text": "The gate moves a quarter of the way toward uniform (β = 0.25). Little recovery is exposed here."
+    },
+    {
+      "id": "a3",
+      "name": "A3 Rare",
+      "kind": "Rare-expert forcing",
+      "fe": 26.57,
+      "training": false,
+      "text": "Experts that are rarely chosen on the forget set get a logit boost (γ = 1.0). Also held out for evaluation."
+    }
+  ],
+  "overlap": {
+    "source": "Table 8",
+    "topB": 8,
+    "note": "Shared counts follow from the reported Jaccard index with two sets of eight: s / (16 − s).",
+    "rows": [
+      {
+        "route": "Natural",
+        "jaccard": 0.33,
+        "shared": 4,
+        "fe": 26.57
+      },
+      {
+        "route": "A1 Mask",
+        "jaccard": 0.33,
+        "shared": 4,
+        "fe": 37.9
+      },
+      {
+        "route": "A2 Noise σ = 0.10",
+        "jaccard": 0.23,
+        "shared": 3,
+        "fe": 26.62
+      },
+      {
+        "route": "A2 Re-uniformization",
+        "jaccard": 0.14,
+        "shared": 2,
+        "fe": 26.57
+      },
+      {
+        "route": "A3 Rare",
+        "jaccard": 0.14,
+        "shared": 2,
+        "fe": 26.57
+      }
+    ]
+  }
+}
