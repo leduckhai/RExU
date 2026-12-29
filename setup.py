@@ -1,4 +1,5 @@
 # Copyright 2024 the LlamaFactory team.
+# Modified by RExU contributors (2026): include both license texts and scope.
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -69,7 +70,9 @@ def main():
         long_description=description,
         long_description_content_type="text/markdown",
         keywords=["LLaMA", "BLOOM", "Falcon", "LLM", "ChatGPT", "transformer", "pytorch", "deep learning"],
-        license="Apache 2.0 License",
+        # This package installs src/llamafactory, not the standalone MIT-licensed RExU scripts.
+        license="Apache-2.0",
+        license_files=["LICENSE", "LICENSES/Apache-2.0.txt", "LICENSES/README.md"],
         url="https://github.com/hiyouga/LLaMA-Factory",
         package_dir={"": "src"},
         packages=find_packages("src"),

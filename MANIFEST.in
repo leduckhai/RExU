@@ -1,1 +1,2 @@
 include LICENSE requirements.txt
+include LICENSES/Apache-2.0.txt LICENSES/README.md

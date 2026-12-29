@@ -145,7 +145,13 @@ In `runs/rwku-rexu/`, `config.json` records the selected checkpoint and calibrat
 
 ## Acknowledgments
 
-This project adapts [LLaMA-Factory](src/) and uses the [official RWKU evaluator](https://github.com/jinzhuoran/RWKU). See the repository [license](LICENSE).
+This project adapts [LLaMA-Factory](src/) and uses the [official RWKU evaluator](https://github.com/jinzhuoran/RWKU).
+
+## License
+
+Original RExU-owned source code in `r2u_moe/`, `tools/`, and `compat/` is released under the [MIT License](LICENSE). The upstream-derived code in `src/` and the LLaMA-Factory packaging files retain their [Apache-2.0 license](LICENSES/Apache-2.0.txt) and existing notices. Third-party material remains subject to its own license terms. The MIT grant does not apply to third-party code or newly relicense paper figures, datasets, or model weights.
+
+See [license coverage](LICENSES/README.md) for the full scope.
 
 ## Citation
 
