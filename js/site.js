@@ -61,7 +61,7 @@
     s += `<path d="${small ? `M${f(X(25))} ${top - 10}V${top + 6}` + rows.map((_, i) => `M${f(X(25))} ${top + i * rh + 27}V${top + i * rh + 50}`).join('') : `M${f(X(25))} ${top - 8}V${H - 30}`}" stroke="${C.ink}" stroke-width="1.6" stroke-dasharray="5 5"/>` + txt(X(25), top - 15, 'Chance 25%', { s: 14, a: X(25) < 50 ? 'start' : 'middle', c: 'rx-mut' });
     rows.forEach((r, i) => {
       const y = top + i * rh + (small ? 38 : rh / 2), a = r.on === false ? .16 : 1;
-      const mk = r.on === false ? '' : I.route([[X(25), y], [X(r.v), y]], r.kind, { w: r.hot ? 11 : 8 }) + I.node(X(r.v), y, 7.5, { nat: C.nat, rec: C.recT, mut: '#625E57' }[r.kind] || C.ink) + txt(X(r.v) + 15, y + 6, p2(r.v) + (o.unit || ''), { b: r.hot ? 1 : 0, s: 17, c: 'rx-halo' });
+      const mk = r.on === false ? '' : I.route([[X(25), y], [X(r.v), y]], r.kind, { w: r.hot ? 11 : 8 }) + (r.star ? `<g transform="translate(${f(X(r.v))} ${f(y)})">${I.mark('rexu', 11, C.star, 1)}</g>` : I.node(X(r.v), y, 7.5, { nat: C.nat, seuf: C.seufT, rec: C.recT, mut: '#625E57' }[r.kind] || C.ink)) + txt(X(r.v) + (r.star ? 19 : 15), y + 6, p2(r.v) + (o.unit || ''), { b: r.hot ? 1 : 0, s: 17, c: 'rx-halo' });
       s += `<g ${o.pick ? `class="rx-hit" tabindex="0" role="button" data-i="${i}" aria-pressed="${!!r.sel}" aria-label="${r.name}${r.on === false ? ', not shown' : ', ' + p2(r.v) + '%'}"` : ''}><rect x="0" y="${f(top + i * rh + 1)}" width="${w}" height="${rh - 2}" fill="${r.sel ? '#EEE6D3' : 'transparent'}"/>${o.pick ? `<rect class="rx-foc" x="1.5" y="${f(top + i * rh + 2.5)}" width="${w - 3}" height="${rh - 5}" fill="none" stroke="${C.ink}" stroke-width="3"/>` : ''}` +
         `<g opacity="${r.on === false ? .45 : 1}">` + txt(small ? 8 : 10, small ? y - 17 : y + 6, r.name, { b: r.sel || r.hot ? 1 : 0, s: small ? 15.5 : 16.5, c: small && !r.sel ? 'rx-halo' : '' }) + '</g>' + `<g${r.fresh ? ' class="rx-on"' : ''} opacity="${a}">${mk}</g></g>`;
     });
@@ -187,7 +187,7 @@
   }
 
   /* ---------- 03 results: one table, three views ---------- */
-  const M = D.mainResults, OBJ = ['GA', 'GDIFF', 'NPO', 'RMU'], HUE = { GA: '#3B7DD8', GDIFF: '#5B3FA0', NPO: '#D0487F', RMU: '#B5651D' };
+  const M = D.mainResults, OBJ = ['GA', 'GDIFF', 'NPO', 'RMU'], HUE = { GA: '#5F8ACB', GDIFF: '#E9A472', NPO: '#674831', RMU: '#BD6A48' };
   const get = (m, b) => M.rows.filter((r) => r.model === m && r.benchmark === b);
   const BEN = [['wmdp', 'WMDP-Cyber'], ['rwku', 'RWKU']], MOD = [['deepseek', 'DeepSeek-V2-Lite'], ['qwen', 'Qwen1.5-MoE']];
   const unit = (b) => b === 'wmdp' ? 'accuracy (%)' : 'ROUGE-L recall × 100';
@@ -208,9 +208,9 @@
         s += txt(small ? 0 : 6, small ? y - 28 : y + 6, r.o, { b: 1, s: 18 });
         s += txt(w - (small ? 0 : 6), small ? y - 28 : y + 6, dv < 0 ? sgn(dv) : '+' + p2(dv), { a: 'end', b: 1, s: small ? 17 : 20, c: dv < 0 ? 'rx-mut' : '' }) + (small ? '' : txt(w - 6, y + 23, dv < 0 ? 'worse' : 'better', { a: 'end', s: 14, c: 'rx-mut' }));
         if (Math.abs(a - b) > 1) s += I.route([[a, y], [b, y]], 'aud', { w: 6 });
-        s += `<g transform="translate(${f(a)} ${f(y)})">${I.mark('seuf', 9.5, C.nat, 1)}</g><g transform="translate(${f(b)} ${f(y)})">${I.mark('rexu', 9.5, C.aud, 1)}</g>`;
+        s += `<g transform="translate(${f(a)} ${f(y)})">${I.mark('seuf', 9.5, C.seuf, 1)}</g><g transform="translate(${f(b)} ${f(y)})">${I.mark('rexu', 11, C.star, 1)}</g>`;
         const la = tight ? a + (left ? -4 : 4) : a, lb = tight ? b + (left ? 4 : -4) : b;
-        s += txt(la, y - 16, p2(r.s), { a: tight ? (left ? 'end' : 'start') : 'middle', s: 15.5, c: 'rx-halo', fill: C.nat }) + txt(lb, y - 16, p2(r.r), { a: tight ? (left ? 'start' : 'end') : 'middle', s: 15.5, b: 1, c: 'rx-halo' });
+        s += txt(la, y - 16, p2(r.s), { a: tight ? (left ? 'end' : 'start') : 'middle', s: 15.5, c: 'rx-halo', fill: C.seufT }) + txt(lb, y - 16, p2(r.r), { a: tight ? (left ? 'start' : 'end') : 'middle', s: 15.5, b: 1, c: 'rx-halo' });
       });
       box.innerHTML = svg(w, H, `<g class="${last !== null ? 'rx-on' : ''}">${s}</g>`, rows.map((r) => `${r.o}: SEUF ${p2(r.s)}, RExU ${p2(r.r)}`).join('; ')); last = 1;
       const n = rows.filter((r) => up ? r.r > r.s : r.r < r.s).length, nm = D.mainResults.models[S.model], bn = D.mainResults.benchmarks[S.bench];
@@ -219,14 +219,14 @@
     const set = (k) => (v) => { S[k] = v; go(); };
     control('bench', BEN, S.bench, set('bench')); control('model', MOD, S.model, set('model')); control('metric', [['fe', 'Natural FE ↓'], ['wrfe', 'WRFE ↓'], ['ut', 'Retain utility ↑']], S.metric, set('metric'));
     const mk = (v, c) => `<svg width="26" height="24" viewBox="-13 -12 26 24" aria-hidden="true">${I.mark(v, 9, c, 1)}</svg>`;
-    el('k-dumb').innerHTML = `<li>${mk('seuf', C.nat)}SEUF</li><li>${mk('rexu', C.aud)}RExU</li>`;
-    el('k-shape').innerHTML = `<li>${mk('base', '#CFC8BA')}Base unlearner</li><li>${mk('seuf', '#CFC8BA')}+ SEUF</li><li>${mk('rexu', '#CFC8BA')}+ RExU</li><li>${mk('pretrained')}Pretrained</li><li><svg width="30" height="18" aria-hidden="true"><rect width="30" height="18" fill="#DFE2E6"/></svg>Better: forgets more, keeps more</li>`;
+    el('k-dumb').innerHTML = `<li>${mk('seuf', C.seuf)}SEUF</li><li>${mk('rexu', C.star)}RExU</li>`;
+    el('k-shape').innerHTML = `<li>${mk('base', '#CFC8BA')}Base unlearner</li><li>${mk('seuf', '#CFC8BA')}+ SEUF</li><li>${mk('rexu', '#CFC8BA')}+ RExU</li><li>${mk('pretrained')}Pretrained</li><li>${mk('rexu', C.star)}Larger marks: mean of the four</li><li><svg width="30" height="18" aria-hidden="true"><rect width="30" height="18" fill="#DFE2E6"/></svg>Better: forgets more, keeps more</li>`;
   }
   {
     const S = { bench: 'wmdp', model: 'deepseek', metric: 'fe', obj: 'all' }; let move = () => {};
     const say = () => { el('t-scat').textContent = `${M.models[S.model]} on ${M.benchmarks[S.bench]}. ${S.metric === 'fe' ? 'Judged on the natural route, SEUF and RExU sit at similar heights.' : 'Thin tails show how far each point rose from its natural FE. SEUF points rise far more than RExU points.'}${S.bench === 'rwku' ? ' The pretrained model lies above the plotted range and is marked at the top edge.' : ''}`; };
     const go = plot('p-scat', (box, w) => {
-      const small = w < 620, rows = get(S.model, S.bench), H = small ? 430 : Math.min(560, Math.max(460, w * .46)), x0 = small ? 40 : 66, x1 = w - 14, y0 = 20, y1 = H - 56;
+      const small = w < 620, own = get(S.model, S.bench), avg = (v, k) => { const q = own.filter((r) => r.base && r.variant === v); return q.reduce((t, r) => t + r[k], 0) / q.length; }, rows = own.concat([['base', 'Mean, base unlearners'], ['seuf', 'Mean, + SEUF'], ['rexu', 'Mean, + RExU']].map(([v, n]) => ({ variant: v, method: n, mean: true, fe: avg(v, 'fe'), wrfe: avg(v, 'wrfe'), ut: avg(v, 'ut') }))), H = small ? 430 : Math.min(560, Math.max(460, w * .46)), x0 = small ? 40 : 66, x1 = w - 14, y0 = 20, y1 = H - 56;
       const dx = S.model === 'qwen' ? [20, 65, 5] : [20, 60, 5], dy = S.bench === 'wmdp' ? [20, 45, 5] : [0, 24, 4];
       const X = (v) => x0 + (v - dx[0]) / (dx[1] - dx[0]) * (x1 - x0), Y = (v) => y1 - (Math.min(v, dy[1] - .6) - dy[0]) / (dy[1] - dy[0]) * (y1 - y0); let s = '';
       const zx = X(dx[1] - 11), zy = Y(S.bench === 'wmdp' ? 31 : 6.4);
@@ -237,15 +237,15 @@
       if (S.bench === 'wmdp') s += `<path d="M${x0} ${f(Y(25))}H${x1}" stroke="${C.ink}" stroke-width="1.6" stroke-dasharray="5 5"/>` + txt(x0 + 8, Y(25) + 18, 'Chance 25%', { s: 14, c: 'rx-mut rx-halo' });
       s += txt((x0 + x1) / 2, H - 8, small ? 'Retain utility, MMLU (%) →' : 'Retain utility, MMLU accuracy (%). Higher is better', { s: 15.5, a: 'middle', b: 600 });
       s += `<g transform="translate(${small ? 11 : 17} ${f((y0 + y1) / 2)}) rotate(-90)"><text id="scat-y" font-size="15.5" text-anchor="middle" font-weight="600"></text></g>`;
-      const order = { pretrained: 0, base: 1, seuf: 2, rexu: 3 }, list = rows.map((r, i) => ({ r, i })).sort((a, b) => order[a.r.variant] - order[b.r.variant]);
+      const order = { pretrained: 0, base: 1, seuf: 2, rexu: 3 }, list = rows.map((r, i) => ({ r, i })).sort((a, b) => order[a.r.variant] - (a.r.mean ? 4 : 0) - order[b.r.variant] + (b.r.mean ? 4 : 0));
       s += list.filter(({ r }) => r.base).map(({ r, i }) => `<g class="rx-tg" data-o="${r.base}"><path class="rx-tail" data-i="${i}" d="M0 0V1" stroke="${HUE[r.base]}" stroke-width="2" vector-effect="non-scaling-stroke"/></g>`).join('');
-      s += list.map(({ r, i }) => { const c = HUE[r.base], off = !r.base && S.bench === 'rwku'; return `<g class="rx-pt" data-i="${i}" data-o="${r.base || ''}"><g class="rx-hit" tabindex="0" role="button" aria-label="${r.method}: natural FE ${p2(r.fe)}, WRFE ${p2(r.wrfe)}, utility ${p2(r.ut)}"><circle r="17" fill="transparent"/>${I.mark(r.variant, small ? 8 : 9.5, c)}<circle class="rx-foc" r="16" fill="none" stroke="${C.ink}" stroke-width="3"/>${off ? I.arrow([-18, 9], [-18, -9], { h: 6 }) + txt(-28, 5, 'Pretrained, off scale', { s: 14.5, a: 'end', c: 'rx-halo' }) : ''}</g></g>`; }).join('');
+      s += list.map(({ r, i }) => { const c = r.mean ? (r.variant === 'rexu' ? C.star : C.ink) : HUE[r.base], off = r.variant === 'pretrained' && S.bench === 'rwku'; return `<g class="rx-pt" data-i="${i}" data-o="${r.mean ? 'mean' : r.base || ''}"><g class="rx-hit" tabindex="0" role="button" aria-label="${r.method}: natural FE ${p2(r.fe)}, WRFE ${p2(r.wrfe)}, utility ${p2(r.ut)}"><circle r="17" fill="transparent"/>${I.mark(r.variant, (small ? 8 : 9.5) * (r.mean ? 1.4 : 1), c, r.mean ? 1 : .9)}<circle class="rx-foc" r="16" fill="none" stroke="${C.ink}" stroke-width="3"/>${off ? I.arrow([-18, 9], [-18, -9], { h: 6 }) + txt(-28, 5, 'Pretrained, off scale', { s: 14.5, a: 'end', c: 'rx-halo' }) : ''}</g></g>`; }).join('');
       box.innerHTML = interactive(w, H, s, `Retain utility against forget efficacy for ${rows.length} methods. Points can be focused with the Tab key.`);
       const pts = [...box.querySelectorAll('.rx-pt')], tails = [...box.querySelectorAll('.rx-tail')];
       const shown = (o) => S.obj === 'all' || !o || o === S.obj;
       move = (first) => {
         if (first) [...pts, ...tails].forEach((n) => { n.style.transition = 'none'; });
-        pts.forEach((g) => { const r = rows[g.dataset.i], on = shown(r.base); g.style.transform = `translate(${f(X(r.ut))}px,${f(Y(r[S.metric]))}px)`; g.classList.toggle('rx-dim', !on); g.firstChild.tabIndex = on ? 0 : -1; });
+        pts.forEach((g) => { const r = rows[g.dataset.i], on = r.mean ? S.obj === 'all' : shown(r.base); g.style.transform = `translate(${f(X(r.ut))}px,${f(Y(r[S.metric]))}px)`; g.classList.toggle('rx-dim', !on); g.firstChild.tabIndex = on ? 0 : -1; });
         tails.forEach((t) => { const r = rows[t.dataset.i], a = Y(r.fe), b = Y(r.wrfe); t.style.transform = `translate(${f(X(r.ut))}px,${f(a)}px) scaleY(${S.metric === 'wrfe' ? f(b - a) || .01 : .01})`; t.style.opacity = !shown(r.base) || S.metric === 'fe' ? 0 : .75; });
         if (first) { void box.offsetWidth; [...pts, ...tails].forEach((n) => { n.style.transition = ''; }); }
         el('scat-y').textContent = small ? `${metricName[S.metric]} (${S.bench === 'wmdp' ? '%' : 'ROUGE-L × 100'}) ↓ better` : `${metricName[S.metric]}, ${unit(S.bench)}. Lower is better`; say();
@@ -255,7 +255,7 @@
       pts.forEach((g) => {
         const r = rows[g.dataset.i], h = g.firstChild;
         const open = () => {
-          const near = rows.filter((q) => q !== r && shown(q.base) && Math.hypot(X(q.ut) - X(r.ut), Y(q[S.metric]) - Y(r[S.metric])) < 12).map((q) => q.method);
+          const near = rows.filter((q) => q !== r && (q.mean ? S.obj === 'all' : shown(q.base)) && Math.hypot(X(q.ut) - X(r.ut), Y(q[S.metric]) - Y(r[S.metric])) < 12).map((q) => q.method);
           showTip(`<b>${r.method}</b>${M.models[S.model]}, ${M.benchmarks[S.bench]}<dl><dt>Natural FE</dt><dd>${p2(r.fe)}</dd><dt>WRFE</dt><dd>${p2(r.wrfe)}</dd><dt>Retain utility</dt><dd>${p2(r.ut)}</dd></dl>${near.length ? `<p>Same spot: ${near.join(', ')}</p>` : ''}`, h);
         };
         h.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') open(); }); h.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && held !== r) hideTip(); });
@@ -282,8 +282,8 @@
 
   /* ---------- 04 analysis ---------- */
   const AB = D.ablations;
-  plot('p-sel', (b, w) => lolly(b, w, AB.selection.rows.map((r) => ({ name: r.name, v: r.wrfe, kind: r.ours ? 'aud' : 'mut', hot: r.ours })), { min: 20, max: 40, tick: 5, lab: 184, label: AB.selection.rows.map((r) => `${r.name} ${p2(r.wrfe)}`).join(', ') }));
-  plot('p-rounds', (b, w) => lolly(b, w, AB.rounds.rows.map((r) => ({ name: `${r.name}, ${r.experts} experts`, v: r.wrfe, kind: r.ours ? 'aud' : 'mut', hot: r.ours })), { min: 20, max: 40, tick: 5, lab: 148, rh: 62, label: AB.rounds.rows.map((r) => `${r.name} ${p2(r.wrfe)}`).join(', ') }));
+  plot('p-sel', (b, w) => lolly(b, w, AB.selection.rows.map((r) => ({ name: r.name, v: r.wrfe, kind: r.ours ? 'aud' : 'seuf', hot: r.ours, star: r.ours })), { min: 20, max: 40, tick: 5, lab: 184, label: AB.selection.rows.map((r) => `${r.name} ${p2(r.wrfe)}`).join(', ') }));
+  plot('p-rounds', (b, w) => lolly(b, w, AB.rounds.rows.map((r) => ({ name: `${r.name}, ${r.experts} experts`, v: r.wrfe, kind: r.ours ? 'aud' : 'seuf', hot: r.ours, star: r.ours })), { min: 20, max: 40, tick: 5, lab: 148, rh: 62, label: AB.rounds.rows.map((r) => `${r.name} ${p2(r.wrfe)}`).join(', ') }));
   {
     const P = AB.trajectory.points; let sel = 5;
     const say = () => { const q = P[sel - 1]; el('t-traj').innerHTML = `<strong>Round ${sel}${q.wrfe == null ? '' : `, WRFE ${p2(q.wrfe)}`}.</strong> ${q.note}`; };
@@ -296,7 +296,7 @@
       P.forEach((q) => {
         const x = X(q.round), on = q.round === sel, k = q.wrfe != null, below = q.round === 5 || q.round === 2;
         s += `<g class="rx-hit" tabindex="0" role="button" data-n="${q.round}" aria-pressed="${on}" aria-label="Round ${q.round}, ${k ? 'WRFE ' + p2(q.wrfe) : 'value not printed'}"><rect x="${f(x - 21)}" y="${y0 - 14}" width="42" height="${H - y0 + 10}" fill="transparent"/><rect class="rx-foc" x="${f(x - 20)}" y="${y0 - 12}" width="40" height="${H - y0 + 6}" fill="none" stroke="${C.ink}" stroke-width="3"/>` +
-          (k ? I.node(x, Y(q.wrfe), q.round === 5 ? 9 : 7.5, q.round === 5 ? C.recT : C.ink) + txt(below ? x + 14 : x, Y(q.wrfe) + (below ? 5 : -15), p2(q.wrfe), { s: 15, a: below ? 'start' : 'middle', b: on ? 1 : 600, c: 'rx-halo' }) : txt(x, Y(42), 'not', { s: 13, a: 'middle', c: 'rx-mut' }) + txt(x, Y(42) + 14, 'given', { s: 13, a: 'middle', c: 'rx-mut' })) + txt(x, H - 18, q.round, { s: 15.5, a: 'middle', b: on ? 1 : 0 }) + '</g>';
+          (k ? (q.round === 5 ? `<g transform="translate(${f(x)} ${f(Y(q.wrfe))})">${I.mark('rexu', 11, C.star, 1)}</g>` : I.node(x, Y(q.wrfe), 7.5, C.ink)) + txt(below ? x + 17 : x, Y(q.wrfe) + (below ? 5 : -15), p2(q.wrfe), { s: 15, a: below ? 'start' : 'middle', b: on ? 1 : 600, c: 'rx-halo' }) : txt(x, Y(42), 'not', { s: 13, a: 'middle', c: 'rx-mut' }) + txt(x, Y(42) + 14, 'given', { s: 13, a: 'middle', c: 'rx-mut' })) + txt(x, H - 18, q.round, { s: 15.5, a: 'middle', b: on ? 1 : 0 }) + '</g>';
       });
       s += txt((x0 + x1) / 2, H + 2, 'Round', { s: 14.5, a: 'middle', c: 'rx-mut' });
       box.innerHTML = interactive(w, H + 8, s, 'WRFE by round. Choose a round for details.');
@@ -326,16 +326,16 @@
       s += txt(xa, 14, 'Natural FE', { s: 15.5, a: 'middle', b: 600 }) + txt(xb, 14, 'WRFE', { s: 15.5, a: 'middle', b: 600 }) + `<path d="M${xa} 24V${y1}M${f(xb)} 24V${y1}" stroke="#CFC7B6"/>`;
       s += `<path d="M${xa} ${f(Y(25))}H${f(xb)}" stroke="${C.ink}" stroke-width="1.6" stroke-dasharray="5 5"/>` + txt((xa + xb) / 2, Y(25) + 18, 'Chance 25%', { s: 14, a: 'middle', c: 'rx-mut rx-halo' });
       s += `<path d="M${xa} ${f(Y(P.fe))}L${f(xb)} ${f(Y(P.wrfe))}" stroke="${C.soft}" stroke-width="1.6"/>` + txt(xa - 12, Y(P.fe) + 5, p2(P.fe), { s: 15, a: 'end', c: 'rx-mut' }) + txt(xb + 14, Y(P.wrfe) - 2, p2(P.wrfe), { s: 15, c: 'rx-mut' }) + txt(xb + 14, Y(P.wrfe) + 15, 'Pretrained', { s: 15, c: 'rx-mut' });
-      s += I.route([[xa, Y(S.fe)], [xb, Y(S.wrfe)]], 'nat', { w: 9 }) + I.route([[xa, Y(U.fe)], [xb, Y(U.wrfe)]], 'aud', { w: 9 });
-      const pin = (v, x, y, c) => `<g transform="translate(${f(x)} ${f(y)})">${I.mark(v, 9.5, c, 1)}</g>`; s += pin('seuf', xa, Y(S.fe), C.nat) + pin('seuf', xb, Y(S.wrfe), C.nat) + pin('rexu', xa, Y(U.fe), C.aud) + pin('rexu', xb, Y(U.wrfe), C.aud);
-      s += txt(xa - 14, Y(U.fe) - 2, p2(U.fe), { s: 15, a: 'end', b: 1 }) + txt(xa - 14, Y(S.fe) + 12, p2(S.fe), { s: 15, a: 'end', fill: C.nat });
-      s += txt(xb + 16, Y(S.wrfe) + 3, p2(S.wrfe), { s: 22, b: 1, fill: C.nat }) + txt(xb + 16, Y(S.wrfe) + 21, 'GA + SEUF', { s: 15.5, fill: C.nat }) + txt(xb + 16, Y(U.wrfe) - 4, p2(U.wrfe), { s: 22, b: 1 }) + txt(xb + 16, Y(U.wrfe) + 14, 'GA + RExU', { s: 15.5 });
+      s += I.route([[xa, Y(S.fe)], [xb, Y(S.wrfe)]], 'seuf', { w: 9 }) + I.route([[xa, Y(U.fe)], [xb, Y(U.wrfe)]], 'aud', { w: 9 });
+      const pin = (v, x, y, c) => `<g transform="translate(${f(x)} ${f(y)})">${I.mark(v, 9.5, c, 1)}</g>`; s += pin('seuf', xa, Y(S.fe), C.seuf) + pin('seuf', xb, Y(S.wrfe), C.seuf) + pin('rexu', xa, Y(U.fe), C.star) + pin('rexu', xb, Y(U.wrfe), C.star);
+      s += txt(xa - 14, Y(U.fe) - 2, p2(U.fe), { s: 15, a: 'end', b: 1 }) + txt(xa - 14, Y(S.fe) + 12, p2(S.fe), { s: 15, a: 'end', fill: C.seufT });
+      s += txt(xb + 16, Y(S.wrfe) + 3, p2(S.wrfe), { s: 22, b: 1, fill: C.seufT }) + txt(xb + 16, Y(S.wrfe) + 21, 'GA + SEUF', { s: 15.5, fill: C.seufT }) + txt(xb + 16, Y(U.wrfe) - 4, p2(U.wrfe), { s: 22, b: 1 }) + txt(xb + 16, Y(U.wrfe) + 14, 'GA + RExU', { s: 15.5 });
       const bx = xb + 40, a = Y(S.wrfe) + 34, b = Y(U.wrfe) - 28; s += `<path d="M${f(bx - 5)} ${f(a)}h10M${f(bx)} ${f(a)}V${f(b)}M${f(bx - 5)} ${f(b)}h10" stroke="${C.ink}" stroke-width="1.5"/>` + txt(bx + 9, (a + b) / 2 + 5, '20.43 pp', { s: 15.5, b: 600 });
       box.innerHTML = svg(w, H - 14, s, `GA plus SEUF rises from ${S.fe} to ${S.wrfe}; GA plus RExU goes from ${U.fe} to ${U.wrfe}`);
     });
     el('p-stable').innerHTML = `<table><caption>${D.scalability.setting}</caption><thead><tr><th scope="col">Method</th><th scope="col">FE ↓</th><th scope="col">WRFE ↓</th><th scope="col">Utility ↑</th></tr></thead><tbody>${R.map((r) => `<tr class="${r.ours ? 'rx-us' : ''}"><th scope="row">${r.name}</th><td>${p2(r.fe)}</td><td>${p2(r.wrfe)}</td><td>${p2(r.ut)}</td></tr>`).join('')}</tbody></table>`;
   }
-  el('p-more').innerHTML = AB.more.map((m) => `<details><summary>${m.title}<span>${m.source}</span></summary><div class="rx-in"><p>${m.text}</p><div class="rx-scroll" tabindex="0" role="region" aria-label="${m.title}, numbers"><table><caption>${m.title}</caption><thead><tr><th scope="col">Variant</th>${m.cols.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${m.rows.map((r) => `<tr class="${/default/.test(r[0]) ? 'rx-us' : ''}"><th scope="row">${r[0]}</th>${r.slice(1).map((v, i) => `<td>${typeof v === 'number' ? (/GPU/.test(m.cols[i]) ? v.toFixed(1) : p2(v)) : v.replace('-', '−')}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div></details>`).join('');
+  el('p-more').innerHTML = AB.more.map((m) => `<details><summary>${m.title}<span>${m.source}</span></summary><div class="rx-in"><p>${m.text}</p><div class="rx-scroll" tabindex="0" role="region" aria-label="${m.title}, numbers"><table><caption>${m.title}</caption><thead><tr><th scope="col">Variant</th>${m.cols.map((c) => `<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${m.rows.map((r) => `<tr class="${/shipped|\+ RExU/.test(r[0]) ? 'rx-us' : ''}"><th scope="row">${r[0]}</th>${r.slice(1).map((v, i) => `<td>${typeof v === 'number' ? (/GPU/.test(m.cols[i]) ? v.toFixed(1) : p2(v)) : v.replace('-', '−')}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div></details>`).join('');
 
   /* ---------- 05 recorded responses ---------- */
   {
@@ -385,4 +385,11 @@
     addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); upd();
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => plots.forEach((o) => o()));
+
+  /* ---------- 06 citation ---------- */
+  el('bib-copy').addEventListener('click', async () => {
+    const b = el('bib-copy'), n = el('bib'); let ok = true;
+    try { await navigator.clipboard.writeText(n.textContent); } catch (e) { const r = document.createRange(); r.selectNodeContents(n); const s = getSelection(); s.removeAllRanges(); s.addRange(r); try { ok = document.execCommand('copy'); } catch (x) { ok = false; } }
+    b.textContent = ok ? 'Copied' : 'Selected, press Ctrl+C'; setTimeout(() => { b.textContent = 'Copy BibTeX'; }, 2200);
+  });
 })();

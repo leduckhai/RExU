@@ -24,6 +24,29 @@ html{scroll-behavior:smooth}
 .rx a{text-underline-offset:3px;text-decoration-thickness:1px}
 .rx .rx-take{font:600 20px/1.45 var(--rx-serif);margin:22px 0 0;max-width:34em}
 
+/* authors, under the title */
+.rx-by{flex:1 1 100%;min-width:0;margin-top:4px;font-size:18px;line-height:1.5}
+.rx-authors{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:3px 20px}
+.rx-authors li{white-space:nowrap}
+.rx-authors a{color:#1B2333;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:#B7A087}
+.rx-authors a:hover{text-decoration-color:currentColor}
+.rx-by sup{font-size:12px;line-height:0;margin-left:2px;color:#54514D;font-variant-numeric:tabular-nums}
+.rx-co{color:#80591A;margin-left:1px}
+.rx-cap{display:inline-block;width:15px;height:10.5px;margin-left:3px;fill:#6A4022;vertical-align:-1px}
+.rx-roles{display:flex;flex-wrap:wrap;gap:2px 24px;margin:14px 0 0;font-size:16px;color:#54514D}
+.rx-roles .rx-cap{width:18px;height:12.6px;margin:0 4px 0 0}
+.rx-aff{margin-top:4px}
+.rx-aff summary{display:inline-flex;align-items:center;gap:9px;min-height:40px;cursor:pointer;list-style:none;font-size:16px;color:#1B2333;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.rx-aff summary::-webkit-details-marker{display:none}
+.rx-aff summary::before{content:"";width:0;height:0;border:5px solid transparent;border-left:7px solid #1B2333;border-right:0;transition:transform .15s}
+.rx-aff[open] summary::before{transform:rotate(90deg)}
+.rx-aff summary:focus-visible{outline:3px solid #1B2333;outline-offset:2px}
+.rx-aff ol{list-style:none;margin:4px 0 0;padding:0;columns:3 290px;column-gap:32px;font-size:16px;line-height:1.7}
+.rx-aff li{break-inside:avoid;padding-left:24px;text-indent:-24px}
+.rx-aff li sup{display:inline-block;width:20px;margin:0 4px 0 0;text-indent:0;text-align:right}
+.rx-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.rx-soon{position:relative;padding:10px 20px;border:2px dashed #A9A294;border-radius:2px;color:#625E57;font-weight:600;cursor:default}
+
 /* two column rows, alternating sides */
 .rx-split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 72px;align-items:center}
 .rx-split-text{align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
@@ -187,6 +210,10 @@ svg .rx-halo{paint-order:stroke;stroke:var(--rx-paper);stroke-width:5px;stroke-l
 .rx-cite dl div:first-child{padding-top:0}
 .rx-cite dt{font-weight:600}
 .rx-cite dd{margin:0}
+.rx-bib{margin-top:36px}
+.rx-bib-h{display:flex;align-items:baseline;gap:24px}.rx-bib-h h3{margin:0}
+.rx-bib pre{margin:8px 0 0;padding:18px 20px;background:#EFE8D6;overflow-x:auto;font:14.5px/1.55 ui-monospace,'SF Mono',Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:21em;overflow-y:auto}
+.rx-bib pre:focus-visible{outline:3px solid var(--rx-ink);outline-offset:3px}
 .rx .rx-totop{margin:72px 0 0;padding:0 0 72px}
 
 /* navigation, shown only once the Hero has scrolled away */

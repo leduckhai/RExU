@@ -2,10 +2,10 @@
    ink outlines with a slight wobble, and route strokes with a dark core. */
 window.REXU_INK = (() => {
   'use strict';
-  const C = { ink: '#1B2333', paper: '#F7F1E1', nat: '#875627', rec: '#B98A35', recT: '#80591A', aud: '#44484E', mut: '#8C857A', line: '#DDD8CD', soft: '#54514D' };
+  const C = { ink: '#1B2333', paper: '#F7F1E1', nat: '#875627', rec: '#B98A35', recT: '#80591A', aud: '#44484E', mut: '#8C857A', line: '#DDD8CD', soft: '#54514D', seuf: '#BD6A48', seufT: '#97452B', star: 'url(#rx-g-star)' };
   const TOP = { idle: ['#9DC0F9', '#BDBDF3', '#E1B9D9', '#FBBFA6'], nat: ['#875627', '#9E6D3B', '#B68C61', '#D0B08A'], rec: ['#C2994E', '#CDA763', '#DBBB7F', '#ECD6A8'], aud: ['#3D4146', '#595D62', '#7B7F83', '#A7A9A9'] };
   const SIDE = { idle: ['#C3C6D6', '#E6DEDC'], nat: ['#70411A', '#8C5B2B'], rec: ['#A87E36', '#C2994E'], aud: ['#2C3035', '#474B51'] };
-  const WASH = { nat: '#C19E75', rec: '#E0C38C', aud: '#A6A8A8', mut: '#DAD0BC' };
+  const WASH = { seuf: '#E3BFAC', nat: '#C19E75', rec: '#E0C38C', aud: '#A6A8A8', mut: '#DAD0BC' };
   const rnd = (n) => { const v = Math.sin(n * 91.73 + 17.31) * 43758.5453; return v - Math.floor(v); };
   const f = (n) => Math.round(n * 100) / 100;
   // an ink edge: straight, with a small bow so it reads as drawn
@@ -16,7 +16,7 @@ window.REXU_INK = (() => {
   const defs = () => {
     if (document.getElementById('rx-defs')) return;
     const d = document.createElement('div');
-    d.innerHTML = `<svg id="rx-defs" width="0" height="0" aria-hidden="true" style="position:absolute"><defs>${Object.entries(TOP).map(([k, c]) => `<linearGradient id="rx-g-${k}">${c.map((v, i) => `<stop offset="${i / 3}" stop-color="${v}"/>`).join('')}</linearGradient>`).join('')}<filter id="rx-wob" x="-6%" y="-6%" width="112%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="rx-shade" x="-20%" y="-20%" width="140%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="3" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="16"/><feGaussianBlur stdDeviation=".7"/></filter></defs></svg>`;
+    d.innerHTML = `<svg id="rx-defs" width="0" height="0" aria-hidden="true" style="position:absolute"><defs>${Object.entries(TOP).map(([k, c]) => `<linearGradient id="rx-g-${k}">${c.map((v, i) => `<stop offset="${i / 3}" stop-color="${v}"/>`).join('')}</linearGradient>`).join('')}<linearGradient id="rx-g-star"><stop offset="0" stop-color="#9DC0F9"/><stop offset=".5" stop-color="#BDBDF3"/><stop offset="1" stop-color="#E1B9D9"/></linearGradient><filter id="rx-wob" x="-6%" y="-6%" width="112%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.4" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="rx-shade" x="-20%" y="-20%" width="140%" height="150%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="3" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="16"/><feGaussianBlur stdDeviation=".7"/></filter></defs></svg>`;
     document.body.appendChild(d.firstChild);
   };
 

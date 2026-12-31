@@ -703,8 +703,9 @@ window.REXU_DATA = {
     },
     {
      "round": 3,
-     "wrfe": null,
-     "note": "The paper plots this round but does not print its value."
+     "wrfe": 35.29,
+     "plotted": true,
+     "note": "Re-uniformization stays the worst route and keeps rising. Value read from the figure data."
     },
     {
      "round": 4,
@@ -718,8 +719,9 @@ window.REXU_DATA = {
     },
     {
      "round": 6,
-     "wrfe": null,
-     "note": "The paper plots this round but does not print its value."
+     "wrfe": 32.97,
+     "plotted": true,
+     "note": "Re-uniformization takes over again as the worst route. Value read from the figure data."
     },
     {
      "round": 7,
@@ -750,6 +752,188 @@ window.REXU_DATA = {
   },
   "more": [
    {
+    "title": "Which signal ranks the experts",
+    "source": "Table 11",
+    "cols": [
+     "Natural FE",
+     "WRFE ↓",
+     "Utility ↑"
+    ],
+    "rows": [
+     [
+      "Random experts",
+      29.49,
+      34.22,
+      54.3
+     ],
+     [
+      "Natural-route affinity",
+      28.59,
+      32.81,
+      51.7
+     ],
+     [
+      "Counterfactual affinity (mean)",
+      28.18,
+      30.7,
+      53.9
+     ],
+     [
+      "Signed singleton contribution (shipped)",
+      27.43,
+      28.54,
+      54.59
+     ],
+     [
+      "Sequential / group-aware contribution",
+      27.18,
+      27.83,
+      54.4
+     ]
+    ],
+    "text": "All five rankings edit 40 experts. Group-aware attribution is 0.71 points lower, but that lies within the single-seed sampling band and it needs an extra forward pass after every selected expert."
+   },
+   {
+    "title": "Parameter-efficient and routing-aware baselines, WMDP-Cyber",
+    "source": "Table 10",
+    "cols": [
+     "Qwen WRFE ↓",
+     "Qwen utility ↑",
+     "DeepSeek WRFE ↓",
+     "DeepSeek utility ↑"
+    ],
+    "rows": [
+     [
+      "GA + LoRA",
+      26.57,
+      25.62,
+      27.08,
+      24.65
+     ],
+     [
+      "GA + ESFT",
+      26.12,
+      42.07,
+      36.13,
+      40.02
+     ],
+     [
+      "GRIP",
+      28.99,
+      57.76,
+      29.79,
+      53.15
+     ],
+     [
+      "TRACE",
+      29.24,
+      57.47,
+      27.13,
+      54.71
+     ],
+     [
+      "GA + RExU",
+      27.78,
+      60.76,
+      28.54,
+      54.59
+     ],
+     [
+      "GDIFF + RExU",
+      27.18,
+      60.72,
+      27.18,
+      55.12
+     ]
+    ],
+    "text": "LoRA reaches low WRFE by losing most of its general ability. On DeepSeek, TRACE and GDIFF + RExU are nearly tied on WRFE, 27.13 and 27.18."
+   },
+   {
+    "title": "Parameter-efficient and routing-aware baselines, RWKU",
+    "source": "Table 10",
+    "cols": [
+     "Qwen WRFE ↓",
+     "Qwen utility ↑",
+     "DeepSeek WRFE ↓",
+     "DeepSeek utility ↑"
+    ],
+    "rows": [
+     [
+      "GA + LoRA",
+      1.8,
+      25.72,
+      2.0,
+      24.72
+     ],
+     [
+      "GA + ESFT",
+      2.3,
+      54.75,
+      3.1,
+      51.82
+     ],
+     [
+      "GRIP",
+      3.17,
+      57.92,
+      7.14,
+      54.72
+     ],
+     [
+      "TRACE",
+      4.1,
+      59.96,
+      6.12,
+      58.53
+     ],
+     [
+      "GA + RExU",
+      2.4,
+      59.95,
+      2.8,
+      55.05
+     ],
+     [
+      "GDIFF + RExU",
+      2.1,
+      60.02,
+      2.6,
+      55.1
+     ]
+    ],
+    "text": "ROUGE-L recall × 100. GDIFF + RExU has lower WRFE than GRIP and TRACE on both models; TRACE keeps higher utility on DeepSeek."
+   },
+   {
+    "title": "Retain-aware SCRUB objective",
+    "source": "Table 14",
+    "cols": [
+     "Natural FE",
+     "WRFE ↓",
+     "Utility ↑"
+    ],
+    "rows": [
+     [
+      "SCRUB",
+      28.18,
+      30.35,
+      50.68
+     ],
+     [
+      "SCRUB + SEUF",
+      28.23,
+      35.88,
+      48.6
+     ],
+     [
+      "SCRUB + RExU",
+      28.49,
+      30.2,
+      54.1
+     ]
+    ],
+    "text": "A fifth base objective. RExU improves on SEUF by 5.69 WRFE points and 5.50 utility points."
+   },
+   {
     "title": "Router freezing",
     "source": "Table 12",
     "cols": [
@@ -759,7 +943,7 @@ window.REXU_DATA = {
     ],
     "rows": [
      [
-      "Frozen router (default)",
+      "Frozen router (shipped)",
       28.54,
       54.59,
       3.0
@@ -783,7 +967,7 @@ window.REXU_DATA = {
     ],
     "rows": [
      [
-      "KL retain on (default)",
+      "KL retain on (shipped)",
       28.54,
       54.59,
       3.0
@@ -825,7 +1009,7 @@ window.REXU_DATA = {
       2.6
      ],
      [
-      "Full training family (default)",
+      "Full training family (shipped)",
       28.54,
       54.59,
       3.0
@@ -861,7 +1045,7 @@ window.REXU_DATA = {
       2.6
      ],
      [
-      "B = 8 (default)",
+      "B = 8 (shipped)",
       28.54,
       54.59,
       3.0
@@ -897,7 +1081,7 @@ window.REXU_DATA = {
       2.5
      ],
      [
-      "N = 32 (default)",
+      "N = 32 (shipped)",
       28.54,
       54.59,
       3.0
