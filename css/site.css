@@ -25,15 +25,18 @@ html{scroll-behavior:smooth}
 .rx .rx-take{font:600 20px/1.45 var(--rx-serif);margin:22px 0 0;max-width:34em}
 
 /* authors, under the title */
-.rx-by{flex:1 1 100%;min-width:0;margin-top:4px;font-size:18px;line-height:1.5}
-.rx-authors{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:3px 20px}
+.rx-head0{max-width:1240px;box-sizing:border-box;margin:0 auto;padding:52px 32px 0;text-align:center}
+.rx-venue{margin:0 0 12px;font-size:18px;font-weight:600;color:#54514D}
+.rx-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:18px 0 8px}
+.rx-by{max-width:1080px;margin:24px auto 0;font-size:18px;line-height:1.5}
+.rx-authors{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:3px 20px}
 .rx-authors li{white-space:nowrap}
 .rx-authors a{color:#1B2333;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:#B7A087}
 .rx-authors a:hover{text-decoration-color:currentColor}
 .rx-by sup{font-size:12px;line-height:0;margin-left:2px;color:#54514D;font-variant-numeric:tabular-nums}
 .rx-co{color:#80591A;margin-left:1px}
 .rx-cap{display:inline-block;width:15px;height:10.5px;margin-left:3px;fill:#6A4022;vertical-align:-1px}
-.rx-roles{display:flex;flex-wrap:wrap;gap:2px 24px;margin:14px 0 0;font-size:16px;color:#54514D}
+.rx-roles{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 24px;margin:14px 0 0;font-size:16px;color:#54514D}
 .rx-roles .rx-cap{width:18px;height:12.6px;margin:0 4px 0 0}
 .rx-aff{margin-top:4px}
 .rx-aff summary{display:inline-flex;align-items:center;gap:9px;min-height:40px;cursor:pointer;list-style:none;font-size:16px;color:#1B2333;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
@@ -41,9 +44,8 @@ html{scroll-behavior:smooth}
 .rx-aff summary::before{content:"";width:0;height:0;border:5px solid transparent;border-left:7px solid #1B2333;border-right:0;transition:transform .15s}
 .rx-aff[open] summary::before{transform:rotate(90deg)}
 .rx-aff summary:focus-visible{outline:3px solid #1B2333;outline-offset:2px}
-.rx-aff ol{list-style:none;margin:4px 0 0;padding:0;columns:3 290px;column-gap:32px;font-size:16px;line-height:1.7}
-.rx-aff li{break-inside:avoid;padding-left:24px;text-indent:-24px}
-.rx-aff li sup{display:inline-block;width:20px;margin:0 4px 0 0;text-indent:0;text-align:right}
+.rx-aff ol{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;font-size:16px;line-height:1.75}
+.rx-aff li sup{margin:0 4px 0 0}
 .rx-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .rx-soon{position:relative;padding:10px 20px;border:2px dashed #A9A294;border-radius:2px;color:#625E57;font-weight:600;cursor:default}
 

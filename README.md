@@ -4,7 +4,7 @@ Static site, no build step. Open `index.html` directly, or serve the folder:
 
     python3 -m http.server
 
-- `index.html`: the Hero with authors and links, followed by sections 01 to 06
+- `index.html`: the Hero with authors and links, followed by the rest of the page
 - `css/site.css`: styles for the new sections, all scoped to `rx-` names
 - `js/ink.js`: drawing helpers; `js/site.js`: figures and controls
 - `assets/rexu-paper.pdf`: the paper

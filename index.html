@@ -20,16 +20,9 @@ html{color-scheme:light}
 </head>
 <body>
 <div style="font-family: 'Source Sans 3', Arial, sans-serif; color: #1B2333; background: #F7F1E1; font-size: 18px; line-height: 1.55; overflow: hidden">
-<header style="max-width: 1240px; margin: 0 auto; padding: 56px 32px 0; display: flex; flex-wrap: wrap; gap: 20px 56px; align-items: flex-end">
-<h1 style="flex: 999 1 600px; min-width: 0; margin: 0; font-family: 'Source Serif 4', 'Times New Roman', serif; font-size: clamp(32px, 4.6vw, 54px); line-height: 1.12; font-weight: 600; letter-spacing: -0.015em; text-wrap: balance">RExU: Recovery-Expert Unlearning for Mixture-of-Experts</h1>
-<div style="flex: 1 1 300px; min-width: 0">
-<p style="margin: 0 0 14px; color: #54514D">ICLR 2027</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="assets/rexu-paper.pdf" target="_blank" rel="noopener" style="background: #1B2333; color: #F7F1E1; text-decoration: none; font-weight: 600; padding: 10px 24px; border: 2px solid #1B2333; border-radius: 2px">Paper</a>
-<a href="https://github.com/leduckhai/RExU" target="_blank" rel="noopener" style="background: #F7F1E1; color: #1B2333; text-decoration: none; font-weight: 600; padding: 10px 24px; border: 2px solid #1B2333; border-radius: 2px">Code</a>
-<span class="rx-soon" title="arXiv link coming soon">arXiv<span class="rx-vh"> (link coming soon)</span></span>
-</div>
-</div>
+<header class="rx-head0">
+<p class="rx-venue">ICLR 2027</p>
+<h1 style="margin: 0 auto; max-width: 17em; font-family: 'Source Serif 4', 'Times New Roman', serif; font-size: clamp(32px, 4.6vw, 54px); line-height: 1.12; font-weight: 600; letter-spacing: -0.015em; text-wrap: balance">RExU: Recovery-Expert Unlearning for Mixture-of-Experts</h1>
 <div class="rx-by">
 <ul class="rx-authors">
 <li><a href="https://scholar.google.com/citations?user=O0Y90g0AAAAJ" target="_blank" rel="noopener">Duc Dm</a><sup>1<span class="rx-co" role="img" aria-label="co-first author">★</span></sup></li>
@@ -51,7 +44,7 @@ html{color-scheme:light}
 <li><a href="https://scholar.google.com/citations?user=hFY4t8gAAAAJ" target="_blank" rel="noopener">Terry Jingchen Zhang</a><sup>3,14</sup></li>
 <li><span>Nhat Do Minh</span><sup>15</sup></li>
 <li><span>Anh Le Duc Tran</span><sup>16</sup></li>
-<li><span>Minh Ngoc Le</span><sup>17</sup></li>
+<li><a href="https://scholar.google.com/citations?user=UjMijnIAAAAJ&amp;hl=en" target="_blank" rel="noopener">Minh Ngoc Le</a><sup>17</sup></li>
 <li><a href="https://www.ai2lab.kaist.ac.kr/members/master-student" target="_blank" rel="noopener">Seongah Kim</a><sup>1</sup></li>
 <li><a href="https://scholar.google.com/citations?user=CxiJgjQAAAAJ&amp;hl=vi" target="_blank" rel="noopener">Duc Quyen Nguyen</a><sup>1</sup></li>
 <li><a href="https://scholar.google.com/citations?user=cIfIpj0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Yalew Tolcha</a><sup>1<svg class="rx-cap" viewBox="0 0 20 14" role="img" aria-label="advisory board"><path d="M10 0 0 4.4l10 4.4 10-4.4z"/><path d="M4.4 7.6v3.2c1.6 1.5 3.4 2.2 5.6 2.2s4-.7 5.6-2.2V7.6L10 10.1z"/><path d="M18.2 5.3h1.1v5h-1.1z"/></svg></sup></li>
@@ -97,6 +90,11 @@ html{color-scheme:light}
 <li><sup>24</sup>University of British Columbia</li>
 <li><sup>25</sup>New Jersey Institute of Technology</li>
 </ol></details>
+</div>
+<div class="rx-btns">
+<a href="assets/rexu-paper.pdf" target="_blank" rel="noopener" style="background: #1B2333; color: #F7F1E1; text-decoration: none; font-weight: 600; padding: 10px 24px; border: 2px solid #1B2333; border-radius: 2px">Paper</a>
+<a href="https://github.com/leduckhai/RExU" target="_blank" rel="noopener" style="background: #F7F1E1; color: #1B2333; text-decoration: none; font-weight: 600; padding: 10px 24px; border: 2px solid #1B2333; border-radius: 2px">Code</a>
+<span class="rx-soon" title="arXiv link coming soon">arXiv<span class="rx-vh"> (link coming soon)</span></span>
 </div>
 </header>
 
@@ -152,8 +150,7 @@ html{color-scheme:light}
 </div>
 </section>
 
-<section id="tldr" style="max-width: 1240px; margin: 0 auto; padding: 72px 32px 32px">
-<div class="rx-abshead"><p class="rx-no"><b>01</b></p><h2>Abstract</h2></div>
+<section id="tldr" style="max-width: 1240px; margin: 0 auto; padding: 100px 32px 32px">
 <p style="margin: 0; max-width: 30em; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.45; font-weight: 400">An MoE model can look like it forgot because one route was closed. We test six routes, find the experts that bring the answer back, and unlearn those.</p>
 </section>
 </div>
@@ -191,8 +188,7 @@ html{color-scheme:light}
 </section>
 
 <section id="method" aria-labelledby="h-method">
-<header class="rx-head"><p class="rx-no"><b>02</b> Method</p>
-<h2 id="h-method">Find the experts that bring knowledge back</h2>
+<header class="rx-head"><h2 id="h-method">Find the experts that bring knowledge back</h2>
 <p class="rx-lead">Unlearning can suppress knowledge along the model’s default route while leaving alternative computational paths capable of recovering it. RExU identifies the experts responsible for that recovery and selectively updates them. The paper makes two separate contributions: a way to <em>measure</em> off-route recovery, and a way to <em>reduce</em> it.</p></header>
 
 <div class="rx-sub">
@@ -242,8 +238,7 @@ html{color-scheme:light}
 </section>
 
 <section id="results" aria-labelledby="h-results">
-<header class="rx-head"><p class="rx-no"><b>03</b> Results</p>
-<h2 id="h-results">Reducing recovery while preserving model utility</h2>
+<header class="rx-head"><h2 id="h-results">Reducing recovery while preserving model utility</h2>
 <p class="rx-lead">Each comparison pairs SEUF, which edits experts chosen on the natural route, with RExU on the same model, base unlearner and benchmark.</p></header>
 <dl class="rx-setup">
 <div><dt>Models</dt><dd>DeepSeek-V2-Lite and Qwen1.5-MoE-A2.7B, with Qwen3-Next-80B-A3B-Instruct in the scaling experiment</dd></div>
@@ -293,8 +288,7 @@ html{color-scheme:light}
 </section>
 
 <section id="analysis" aria-labelledby="h-analysis">
-<header class="rx-head"><p class="rx-no"><b>04</b> Analysis</p>
-<h2 id="h-analysis">What makes RExU work?</h2>
+<header class="rx-head"><h2 id="h-analysis">What makes RExU work?</h2>
 <p class="rx-lead">Unless stated otherwise, these ablations use DeepSeek-V2-Lite on WMDP-Cyber with GA as the base unlearner.</p></header>
 
 <div class="rx-sub rx-split">
@@ -341,8 +335,7 @@ html{color-scheme:light}
 </section>
 
 <section id="explore" aria-labelledby="h-explore">
-<header class="rx-head"><p class="rx-no"><b>05</b> Explore Recovery</p>
-<h2 id="h-explore">Can the model still remember?</h2>
+<header class="rx-head"><h2 id="h-explore">Can the model still remember?</h2>
 <p class="rx-lead">Recorded model responses from Table&nbsp;18. Switch routes to compare the observed outputs.</p></header>
 <figure class="rx-fig rx-ex" id="f-ex">
 <div class="rx-bar"><div class="rx-seg" data-ctl="q" role="group" aria-label="Question"></div></div>
@@ -356,8 +349,7 @@ html{color-scheme:light}
 </section>
 
 <section id="cite" aria-labelledby="h-cite">
-<header class="rx-head"><p class="rx-no"><b>06</b> Citation</p>
-<h2 id="h-cite">Cite RExU</h2></header>
+<header class="rx-head"><h2 id="h-cite">Cite RExU</h2></header>
 <div class="rx-cite">
 <div><p class="rx-cite-t">RExU: Recovery-Expert Unlearning for Mixture-of-Experts</p><p>International Conference on Learning Representations (ICLR), 2027</p></div>
 <dl><div><dt>Paper</dt><dd><a href="assets/rexu-paper.pdf" target="_blank" rel="noopener">PDF</a></dd></div>
